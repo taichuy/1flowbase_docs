@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "defaultSlug": "intro",
   "license": {
     "zh": "zh/license.md",
@@ -9,189 +9,252 @@
     "zh": "showcase/zh.md",
     "en": "showcase/en.md"
   },
-  "categories": [
+  "sections": [
     {
-      "id": "getting-started",
+      "id": "quickstart",
       "title": {
-        "zh": "介绍与上手",
-        "en": "Getting Started"
+        "zh": "快速开始",
+        "en": "Quickstart"
       },
-      "items": [
+      "categories": [
         {
-          "slug": "intro",
-          "zh": "zh/intro.md",
-          "en": "en/intro.md"
+          "id": "introduction",
+          "title": {
+            "zh": "介绍",
+            "en": "Introduction"
+          },
+          "items": [
+            {
+              "slug": "intro",
+              "zh": "zh/intro.md",
+              "en": "en/intro.md"
+            }
+          ]
         },
         {
-          "slug": "quickstart-mcp",
-          "zh": "zh/quickstart-mcp.md",
-          "en": "en/quickstart-mcp.md"
+          "id": "deployment",
+          "title": {
+            "zh": "部署上线",
+            "en": "Deployment"
+          },
+          "items": [
+            {
+              "slug": "docker-aliyun-deploy",
+              "zh": "zh/docker-aliyun-deploy.md",
+              "en": "en/docker-aliyun-deploy.md"
+            },
+            {
+              "slug": "docker-root-reset",
+              "zh": "zh/docker-root-reset.md",
+              "en": null
+            }
+          ]
         },
         {
-          "slug": "docker-aliyun-deploy",
-          "zh": "zh/docker-aliyun-deploy.md",
-          "en": "en/docker-aliyun-deploy.md"
-        },
-        {
-          "slug": "docker-root-reset",
-          "zh": "zh/docker-root-reset.md",
-          "en": null
+          "id": "first-steps",
+          "title": {
+            "zh": "上手体验",
+            "en": "First Steps"
+          },
+          "items": [
+            {
+              "slug": "quickstart-mcp",
+              "zh": "zh/quickstart-mcp.md",
+              "en": "en/quickstart-mcp.md"
+            }
+          ]
         }
       ]
     },
     {
-      "id": "gateway-privacy",
+      "id": "guide",
       "title": {
-        "zh": "AI 网关与隐私脱敏",
-        "en": "AI Gateway & Privacy"
+        "zh": "使用文档",
+        "en": "User Guide"
       },
-      "items": [
+      "categories": [
         {
-          "slug": "smart-routing",
-          "zh": "zh/smart-routing.md",
-          "en": "en/smart-routing.md"
+          "id": "gateway-privacy",
+          "title": {
+            "zh": "AI 网关与隐私脱敏",
+            "en": "AI Gateway & Privacy"
+          },
+          "items": [
+            {
+              "slug": "smart-routing",
+              "zh": "zh/smart-routing.md",
+              "en": "en/smart-routing.md"
+            },
+            {
+              "slug": "fusion-workflow",
+              "zh": "zh/fusion-workflow.md",
+              "en": "en/fusion-workflow.md"
+            },
+            {
+              "slug": "glm-vision",
+              "zh": "zh/glm-vision.md",
+              "en": "en/glm-vision.md"
+            },
+            {
+              "slug": "privacy-masking",
+              "zh": "zh/privacy-masking.md",
+              "en": "en/privacy-masking.md"
+            }
+          ]
         },
         {
-          "slug": "fusion-workflow",
-          "zh": "zh/fusion-workflow.md",
-          "en": "en/fusion-workflow.md"
+          "id": "logs-memory-mcp",
+          "title": {
+            "zh": "日志、记忆与 MCP",
+            "en": "Logs, Memory & MCP"
+          },
+          "items": [
+            {
+              "slug": "agent-logs-local",
+              "zh": "zh/agent-logs-local.md",
+              "en": null
+            },
+            {
+              "slug": "agent-logs-langfuse",
+              "zh": "zh/agent-logs-langfuse.md",
+              "en": "en/agent-logs-langfuse.md"
+            },
+            {
+              "slug": "token-bom",
+              "zh": "zh/token-bom.md",
+              "en": "en/token-bom.md"
+            },
+            {
+              "slug": "chatgpt-mcp-auth",
+              "zh": "zh/chatgpt-mcp-auth.md",
+              "en": "en/chatgpt-mcp-auth.md"
+            },
+            {
+              "slug": "mcp-tool-checks",
+              "zh": null,
+              "en": "en/mcp-tool-checks.md"
+            }
+          ]
         },
         {
-          "slug": "glm-vision",
-          "zh": "zh/glm-vision.md",
-          "en": "en/glm-vision.md"
-        },
-        {
-          "slug": "privacy-masking",
-          "zh": "zh/privacy-masking.md",
-          "en": "en/privacy-masking.md"
+          "id": "evaluation",
+          "title": {
+            "zh": "场景评估清单",
+            "en": "Evaluation Checklists"
+          },
+          "items": [
+            {
+              "slug": "gateway-evaluation",
+              "zh": "zh/gateway-evaluation.md",
+              "en": "en/gateway-evaluation.md"
+            },
+            {
+              "slug": "run-review-evaluation",
+              "zh": "zh/run-review-evaluation.md",
+              "en": "en/run-review-evaluation.md"
+            }
+          ]
         }
       ]
     },
     {
-      "id": "memory-logs-mcp",
+      "id": "developer",
       "title": {
-        "zh": "会话记忆、日志与 MCP",
-        "en": "Logs, Memory & MCP"
+        "zh": "开发文档",
+        "en": "Developer Docs"
       },
-      "items": [
+      "categories": [
         {
-          "slug": "agent-logs-local",
-          "zh": "zh/agent-logs-local.md",
-          "en": null
+          "id": "data-events",
+          "title": {
+            "zh": "数据模型与事件中心",
+            "en": "Data Model & Events"
+          },
+          "items": [
+            {
+              "slug": "ordered-tree-tables",
+              "zh": "zh/ordered-tree-tables.md",
+              "en": "en/ordered-tree-tables.md"
+            },
+            {
+              "slug": "event-lifecycle",
+              "zh": "zh/event-lifecycle.md",
+              "en": "en/event-lifecycle.md"
+            },
+            {
+              "slug": "event-catalog",
+              "zh": "zh/event-catalog.md",
+              "en": null
+            }
+          ]
         },
         {
-          "slug": "agent-logs-langfuse",
-          "zh": "zh/agent-logs-langfuse.md",
-          "en": "en/agent-logs-langfuse.md"
+          "id": "plugins",
+          "title": {
+            "zh": "插件扩展开发",
+            "en": "Plugin Development"
+          },
+          "items": [
+            {
+              "slug": "plugin-extensions",
+              "zh": "zh/plugin-extensions.md",
+              "en": null
+            },
+            {
+              "slug": "plugin-model-provider",
+              "zh": "zh/plugin-model-provider.md",
+              "en": null
+            },
+            {
+              "slug": "plugin-github-login",
+              "zh": "zh/plugin-github-login.md",
+              "en": null
+            },
+            {
+              "slug": "plugin-composition",
+              "zh": "zh/plugin-composition.md",
+              "en": "en/plugin-composition.md"
+            }
+          ]
         },
         {
-          "slug": "log-structure",
-          "zh": "zh/log-structure.md",
-          "en": null
-        },
-        {
-          "slug": "token-bom",
-          "zh": "zh/token-bom.md",
-          "en": "en/token-bom.md"
-        },
-        {
-          "slug": "chatgpt-mcp-auth",
-          "zh": "zh/chatgpt-mcp-auth.md",
-          "en": "en/chatgpt-mcp-auth.md"
-        },
-        {
-          "slug": "mcp-tool-checks",
-          "zh": null,
-          "en": "en/mcp-tool-checks.md"
-        }
-      ]
-    },
-    {
-      "id": "data-events-plugins",
-      "title": {
-        "zh": "数据模型、事件与插件",
-        "en": "Data, Events & Plugins"
-      },
-      "items": [
-        {
-          "slug": "ordered-tree-tables",
-          "zh": "zh/ordered-tree-tables.md",
-          "en": "en/ordered-tree-tables.md"
-        },
-        {
-          "slug": "event-lifecycle",
-          "zh": "zh/event-lifecycle.md",
-          "en": "en/event-lifecycle.md"
-        },
-        {
-          "slug": "event-catalog",
-          "zh": "zh/event-catalog.md",
-          "en": null
-        },
-        {
-          "slug": "plugin-extensions",
-          "zh": "zh/plugin-extensions.md",
-          "en": null
-        },
-        {
-          "slug": "plugin-model-provider",
-          "zh": "zh/plugin-model-provider.md",
-          "en": null
-        },
-        {
-          "slug": "plugin-github-login",
-          "zh": "zh/plugin-github-login.md",
-          "en": null
-        }
-      ]
-    },
-    {
-      "id": "architecture-reference",
-      "title": {
-        "zh": "系统架构与选型评估",
-        "en": "Architecture & Evaluation"
-      },
-      "items": [
-        {
-          "slug": "architecture",
-          "zh": "zh/architecture.md",
-          "en": "en/architecture.md"
-        },
-        {
-          "slug": "request-lifecycle",
-          "zh": "zh/request-lifecycle.md",
-          "en": "en/request-lifecycle.md"
-        },
-        {
-          "slug": "plugin-composition",
-          "zh": "zh/plugin-composition.md",
-          "en": "en/plugin-composition.md"
-        },
-        {
-          "slug": "console-route-registry",
-          "zh": "zh/console-route-registry.md",
-          "en": null
-        },
-        {
-          "slug": "schema-ui-layering",
-          "zh": "zh/schema-ui-layering.md",
-          "en": null
-        },
-        {
-          "slug": "multi-agent-workspaces",
-          "zh": "zh/multi-agent-workspaces.md",
-          "en": null
-        },
-        {
-          "slug": "gateway-evaluation",
-          "zh": "zh/gateway-evaluation.md",
-          "en": "en/gateway-evaluation.md"
-        },
-        {
-          "slug": "run-review-evaluation",
-          "zh": "zh/run-review-evaluation.md",
-          "en": "en/run-review-evaluation.md"
+          "id": "architecture",
+          "title": {
+            "zh": "系统架构与工程规范",
+            "en": "Architecture & Engineering"
+          },
+          "items": [
+            {
+              "slug": "architecture",
+              "zh": "zh/architecture.md",
+              "en": "en/architecture.md"
+            },
+            {
+              "slug": "request-lifecycle",
+              "zh": "zh/request-lifecycle.md",
+              "en": "en/request-lifecycle.md"
+            },
+            {
+              "slug": "log-structure",
+              "zh": "zh/log-structure.md",
+              "en": null
+            },
+            {
+              "slug": "console-route-registry",
+              "zh": "zh/console-route-registry.md",
+              "en": null
+            },
+            {
+              "slug": "schema-ui-layering",
+              "zh": "zh/schema-ui-layering.md",
+              "en": null
+            },
+            {
+              "slug": "multi-agent-workspaces",
+              "zh": "zh/multi-agent-workspaces.md",
+              "en": null
+            }
+          ]
         }
       ]
     }

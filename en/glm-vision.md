@@ -1,6 +1,4 @@
-# Make GLM-5.2 See Images in Claude Code with 1flowbase
-
-[中文版](/zh/docs/glm-vision/)
+# Mount Vision Tools on Text Coding Models
 
 GLM-5.2 is becoming a popular coding model for Claude Code, OpenCode, Cline, and other agentic development tools. It is strong at long-context coding work, but in many coding-agent setups it should still be treated as a text-first model. For example, Z.ai's own model switching guide tells Cline users to disable image support when configuring GLM-5.2.
 

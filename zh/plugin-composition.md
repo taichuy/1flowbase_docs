@@ -1,8 +1,6 @@
 # 插件组合与事件交付
 
-仓库维护源: [`533d8acfd`](https://github.com/taichuy/1flowbase/blob/533d8acfddb1ffdf01700d80a42ba649120a902e/docs/architecture/plugin-composition.md).
-[2026-09 阶段记录](Archive-Plugin-Composition-2026-09-CN)。
-本文维护当前组合契约。当前验收以实际提交与测试报告为准；[#2007 历史测试入口](https://github.com/taichuy/1flowbase/blob/533d8acfddb1ffdf01700d80a42ba649120a902e/docs/architecture/archive/2007/plugin-composition-test-batch.md)不作为当前通过证据。通用命名空间事件的后续边界见[调用生命周期](/zh/docs/request-lifecycle/#契约驱动的插件事件)，下述 Create → A → B/C 是具体实例。
+本文维护当前插件组合与事件交付契约。通用命名空间事件的边界见[调用生命周期](/zh/docs/request-lifecycle/#契约驱动的插件事件)，下述 `Create → A → B/C` 是具体实例。
 
 ## 治理、安装与授权
 

@@ -1,4 +1,4 @@
-# 将 Codex、Claude Code 本地日志同步到 1flowbase
+# 多端编程 Agent 会话采集
 
 适用于 **1flowbase v0.5.6** 的 Agent Logs 功能。采集 CLI 独立发布，本文以平台目录实际提供的安装命令和对应版本文档为准。
 

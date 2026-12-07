@@ -1,4 +1,4 @@
-# Token Bill of Materials for Claude Code Agents
+# Token Cost Accounting & Run Traces
 A Claude Code agent run looks like one request from the outside.
 
 In practice, it may contain model calls, cache hits, tool callbacks, routed sub-agents, retries, file reads, image inspection, branch LLM calls, and final synthesis. The final answer is only the receipt. The useful debugging object is the run path.

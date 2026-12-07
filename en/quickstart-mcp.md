@@ -1,7 +1,5 @@
 # Quickstart: Let a Local Agent Take Over 1flowbase via MCP
 
-[中文](/zh/docs/quickstart-mcp/) | English
-
 You can expose 1flowbase as a remote HTTP MCP server and connect it to your local Agent (Codex CLI, Codex App, Claude Code, OpenCode, or any HTTP-capable MCP client) so the Agent can discover and operate your workspace capabilities directly.
 
 ```text

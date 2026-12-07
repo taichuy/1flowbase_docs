@@ -1,4 +1,4 @@
-# 使用 OTLP 与 Langfuse 交换应用日志
+# Langfuse 与 OTLP 双向互通
 Langfuse 通过公开官方运行时插件提供，源码在 [@taichuy/langfuse](https://github.com/taichuy/1flowbase-official-plugins/tree/main/runtime-extensions/%40taichuy/langfuse)。它支持把 **Agent Flow 原生聊天日志**和 **Agent Logs 采集日志**发送到 Langfuse，也支持将 Langfuse Trace 导入明确选择的 **Agent Logs** 应用。
 
 底座负责来源适配、会话/任务/事件事实、标准 OTLP 和调用权限；插件负责 Langfuse API、转换、分页、连接设置。两种日志使用统一交换语义，保留各自存储职责。导入生成历史事实，不创建可执行的 Agent Flow run。

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "defaultSlug": "intro",
   "license": {
     "zh": "zh/license.md",
@@ -9,12 +9,17 @@
     "zh": "showcase/zh.md",
     "en": "showcase/en.md"
   },
+  "redirects": {
+    "console-route-registry": "architecture",
+    "schema-ui-layering": "architecture",
+    "multi-agent-workspaces": "architecture"
+  },
   "sections": [
     {
       "id": "quickstart",
       "title": {
-        "zh": "快速开始",
-        "en": "Quickstart"
+        "zh": "开始",
+        "en": "Getting Started"
       },
       "categories": [
         {
@@ -34,8 +39,8 @@
         {
           "id": "deployment",
           "title": {
-            "zh": "部署上线",
-            "en": "Deployment"
+            "zh": "安装与部署",
+            "en": "Installation & Deployment"
           },
           "items": [
             {
@@ -46,14 +51,14 @@
             {
               "slug": "docker-root-reset",
               "zh": "zh/docker-root-reset.md",
-              "en": null
+              "en": "en/docker-root-reset.md"
             }
           ]
         },
         {
           "id": "first-steps",
           "title": {
-            "zh": "上手体验",
+            "zh": "快速上手",
             "en": "First Steps"
           },
           "items": [
@@ -69,14 +74,14 @@
     {
       "id": "guide",
       "title": {
-        "zh": "使用文档",
-        "en": "User Guide"
+        "zh": "使用手册",
+        "en": "User Manual"
       },
       "categories": [
         {
           "id": "gateway-privacy",
           "title": {
-            "zh": "AI 网关与隐私脱敏",
+            "zh": "AI 网关与隐私保护",
             "en": "AI Gateway & Privacy"
           },
           "items": [
@@ -91,11 +96,6 @@
               "en": "en/fusion-workflow.md"
             },
             {
-              "slug": "glm-vision",
-              "zh": "zh/glm-vision.md",
-              "en": "en/glm-vision.md"
-            },
-            {
               "slug": "privacy-masking",
               "zh": "zh/privacy-masking.md",
               "en": "en/privacy-masking.md"
@@ -103,26 +103,40 @@
           ]
         },
         {
-          "id": "logs-memory-mcp",
+          "id": "logs-memory",
           "title": {
-            "zh": "日志、记忆与 MCP",
-            "en": "Logs, Memory & MCP"
+            "zh": "会话采集与可观测",
+            "en": "Session Logs & Observability"
           },
           "items": [
             {
               "slug": "agent-logs-local",
               "zh": "zh/agent-logs-local.md",
-              "en": null
-            },
-            {
-              "slug": "agent-logs-langfuse",
-              "zh": "zh/agent-logs-langfuse.md",
-              "en": "en/agent-logs-langfuse.md"
+              "en": "en/agent-logs-local.md"
             },
             {
               "slug": "token-bom",
               "zh": "zh/token-bom.md",
               "en": "en/token-bom.md"
+            },
+            {
+              "slug": "agent-logs-langfuse",
+              "zh": "zh/agent-logs-langfuse.md",
+              "en": "en/agent-logs-langfuse.md"
+            }
+          ]
+        },
+        {
+          "id": "data-mcp",
+          "title": {
+            "zh": "数据模型与 MCP 权限",
+            "en": "Data Models & MCP Auth"
+          },
+          "items": [
+            {
+              "slug": "ordered-tree-tables",
+              "zh": "zh/ordered-tree-tables.md",
+              "en": "en/ordered-tree-tables.md"
             },
             {
               "slug": "chatgpt-mcp-auth",
@@ -131,27 +145,8 @@
             },
             {
               "slug": "mcp-tool-checks",
-              "zh": null,
+              "zh": "zh/mcp-tool-checks.md",
               "en": "en/mcp-tool-checks.md"
-            }
-          ]
-        },
-        {
-          "id": "evaluation",
-          "title": {
-            "zh": "场景评估清单",
-            "en": "Evaluation Checklists"
-          },
-          "items": [
-            {
-              "slug": "gateway-evaluation",
-              "zh": "zh/gateway-evaluation.md",
-              "en": "en/gateway-evaluation.md"
-            },
-            {
-              "slug": "run-review-evaluation",
-              "zh": "zh/run-review-evaluation.md",
-              "en": "en/run-review-evaluation.md"
             }
           ]
         }
@@ -165,30 +160,6 @@
       },
       "categories": [
         {
-          "id": "data-events",
-          "title": {
-            "zh": "数据模型与事件中心",
-            "en": "Data Model & Events"
-          },
-          "items": [
-            {
-              "slug": "ordered-tree-tables",
-              "zh": "zh/ordered-tree-tables.md",
-              "en": "en/ordered-tree-tables.md"
-            },
-            {
-              "slug": "event-lifecycle",
-              "zh": "zh/event-lifecycle.md",
-              "en": "en/event-lifecycle.md"
-            },
-            {
-              "slug": "event-catalog",
-              "zh": "zh/event-catalog.md",
-              "en": null
-            }
-          ]
-        },
-        {
           "id": "plugins",
           "title": {
             "zh": "插件扩展开发",
@@ -198,17 +169,17 @@
             {
               "slug": "plugin-extensions",
               "zh": "zh/plugin-extensions.md",
-              "en": null
+              "en": "en/plugin-extensions.md"
             },
             {
               "slug": "plugin-model-provider",
               "zh": "zh/plugin-model-provider.md",
-              "en": null
+              "en": "en/plugin-model-provider.md"
             },
             {
               "slug": "plugin-github-login",
               "zh": "zh/plugin-github-login.md",
-              "en": null
+              "en": "en/plugin-github-login.md"
             },
             {
               "slug": "plugin-composition",
@@ -220,8 +191,8 @@
         {
           "id": "architecture",
           "title": {
-            "zh": "系统架构与工程规范",
-            "en": "Architecture & Engineering"
+            "zh": "系统架构与数据契约",
+            "en": "Architecture & Contracts"
           },
           "items": [
             {
@@ -235,24 +206,52 @@
               "en": "en/request-lifecycle.md"
             },
             {
+              "slug": "event-lifecycle",
+              "zh": "zh/event-lifecycle.md",
+              "en": "en/event-lifecycle.md"
+            },
+            {
+              "slug": "event-catalog",
+              "zh": "zh/event-catalog.md",
+              "en": "en/event-catalog.md"
+            },
+            {
               "slug": "log-structure",
               "zh": "zh/log-structure.md",
-              "en": null
+              "en": "en/log-structure.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "title": {
+        "zh": "实战教程",
+        "en": "Tutorials"
+      },
+      "categories": [
+        {
+          "id": "scenarios",
+          "title": {
+            "zh": "场景实战指南",
+            "en": "Scenario Guides"
+          },
+          "items": [
+            {
+              "slug": "glm-vision",
+              "zh": "zh/glm-vision.md",
+              "en": "en/glm-vision.md"
             },
             {
-              "slug": "console-route-registry",
-              "zh": "zh/console-route-registry.md",
-              "en": null
+              "slug": "gateway-evaluation",
+              "zh": "zh/gateway-evaluation.md",
+              "en": "en/gateway-evaluation.md"
             },
             {
-              "slug": "schema-ui-layering",
-              "zh": "zh/schema-ui-layering.md",
-              "en": null
-            },
-            {
-              "slug": "multi-agent-workspaces",
-              "zh": "zh/multi-agent-workspaces.md",
-              "en": null
+              "slug": "run-review-evaluation",
+              "zh": "zh/run-review-evaluation.md",
+              "en": "en/run-review-evaluation.md"
             }
           ]
         }

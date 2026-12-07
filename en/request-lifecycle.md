@@ -1,10 +1,6 @@
 # Request architecture and invocation lifecycle
 
-Repository source: [`2cd98f7d6`](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/interface-lifecycle.en.md).
-
-[中文](/zh/docs/request-lifecycle/) · [Architecture](/docs/architecture/) · [Plugin composition](/docs/plugin-composition/)
-
-This document defines the request architecture and invocation lifecycle. AGENTS files hold execution rules; skills hold implementation and acceptance methods. Historical acceptance does not certify every current interface.
+This document defines the request architecture and invocation lifecycle. See [Architecture](/docs/architecture/) and [Plugin composition](/docs/plugin-composition/) for crate boundaries and event delivery contracts.
 
 ## One call, end to end
 
@@ -170,7 +166,7 @@ Current independent wire budgets are 128 KiB for Host schema registration, 64 Ki
 
 Plugins declare namespaced `contract_id`, exact version and finite payload schema. Host installation identity, current contribution grants and the frozen graph validate publishers/subscribers. Generic event wire v2 carries schema-validated payload, not self-asserted workspace, publisher or idempotency identity. The graph defines declarations; an authority lease governs current execution. Revocation and stale leases must reject before writing.
 
-Outbox owns independent subscriber claim/ACK/retry. Only declared and authorized owned-collection typed upserts are accepted; receipt and those effects commit atomically, making repeated delivery idempotent for Host transaction effects, not arbitrary external side effects. History, recovery, retirement and cleanup use durable payload and exact installation/artifact/handler/binding identity, never reinterpret an old event using today's selected version. Unknown legacy history remains conservative; same-version/different-archive rejection remains. [Plugin composition](/docs/plugin-composition/) describes the earlier concrete example; generic coverage is tied to Root #2014 candidate evidence.
+Outbox owns independent subscriber claim/ACK/retry. Only declared and authorized owned-collection typed upserts are accepted; receipt and those effects commit atomically, making repeated delivery idempotent for Host transaction effects, not arbitrary external side effects. History, recovery, retirement and cleanup use durable payload and exact installation/artifact/handler/binding identity, never reinterpret an old event using today's selected version. Unknown legacy history remains conservative; same-version/different-archive rejection remains. [Plugin composition](/docs/plugin-composition/) describes the concrete handler and event composition model.
 
 ### Native settings pages and template application
 

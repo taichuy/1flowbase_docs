@@ -172,18 +172,12 @@ Required facts must commit before the matching generation terminal and reclamati
 ## Data and consumers
 
 - [PostgreSQL trees and cursor pagination](/docs/ordered-tree-tables/)
-- [MCP return controls](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/mcp/return-controls.md) (Chinese)
+- [3-Tier Session Log Schema Reference](/docs/log-structure/)
+- [MCP return controls](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/mcp/return-controls.md)
 - [Orchestration diagnostics](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/orchestration/validation-diagnostics.en.md)
-- [Schema UI layering](/zh/docs/schema-ui-layering/) (Chinese)
 
 The backend owns data, permissions and state. Frontends consume canonical DTO field names without output compatibility layers. PostgreSQL handles transactions and relational queries; pagination and on-demand details preserve complete access. Outbox claiming and fencing retain their transaction owner rather than relying on a new message broker to establish correctness.
 
-## Evidence and maintenance
+## Documentation Maintenance & Source Index
 
-The [repository index](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md) contains current topics. [Archives](https://github.com/taichuy/1flowbase/tree/dev/docs/architecture/archive) preserve historical scope, commands and candidate evidence. Research is not an implementation claim. Documentation publication is separate from deployment; #2325 records the frozen candidate and centralized QA.
-
-Historical #2325 acceptance: [CI 38019783631](https://github.com/taichuy/1flowbase/actions/runs/38019783631): 73 Rust tests and 8 Node tests passed. This evidence covers the finite #2325 matrix, not full-repository or production-deployment acceptance.
-
-## Documentation maintenance
-
-The [repository index](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md) separates current contracts, research and historical evidence. Phase permissions belong to lifecycle contracts; diagnostic capture belongs to AI Gateway evidence. Research adoption notes and the #2228 evidence index retain their historical scope. This documentation update does not claim a new product test run.
+The [repository index](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md) maintains active architecture topics, and [archives](https://github.com/taichuy/1flowbase/tree/dev/docs/architecture/archive) preserve historical milestone records. Phase permissions belong to lifecycle contracts, and diagnostic capture belongs to AI Gateway observation contracts.

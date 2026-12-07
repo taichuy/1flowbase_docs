@@ -1,4 +1,4 @@
-# Evaluate a Self-Hosted AI Gateway with 1flowbase
+# Self-Hosted AI Gateway Rollout Guide
 Use this checklist when a small application team wants one model-facing API, reusable workflow behavior and inspectable runs. For the architecture and fit decision, read [A self-hosted AI gateway for small application teams](https://1flowbase.taichuy.com/blog/self-hosted-ai-gateway-for-small-teams/).
 
 This is a source-grounded evaluation procedure, not a completed installation test. The endpoint contract is checked against v0.4.1; UI labels and provider support must be verified on your installed version.

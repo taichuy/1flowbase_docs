@@ -1,4 +1,4 @@
-# Ordered Tree Tables: API Guide with an Organization Example
+# Data Models & Ordered-Tree Tables
 This guide describes `core/ordered_tree/v1`, checked against the `dev` source on 2026-10-07. Examples are synthetic contract illustrations, not captured production responses. Record examples omit audit and other model fields; the HTTP `data` / `meta` envelope is shown. Replace IDs with records in your workspace.
 
 ## 1. Choose the correct API

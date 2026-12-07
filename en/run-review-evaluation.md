@@ -1,4 +1,4 @@
-# Prototype an AI Run Review App with 1flowbase
+# Build an Internal AI Run Review App
 Use this checklist when an internal-tools team needs to connect an AI run investigation to a human review decision. Read [From AI run logs to an internal review app](https://1flowbase.taichuy.com/blog/from-ai-run-logs-to-review-app/) for the architecture and tradeoffs.
 
 This is a proposed prototype built from documented platform capabilities. It is not a ready-made template or a claim that the complete application has been runtime-tested.
@@ -10,7 +10,7 @@ This is a proposed prototype built from documented platform capabilities. It is 
 - Use synthetic data and an account authorized for the test application
 - Choose what success means: a reviewer can inspect a run, save a linked decision and read it back
 
-The [v0.4.1 README](https://github.com/taichuy/1flowbase/blob/v0.4.1/README.md) documents Data Models, CRUD APIs, workflow-backed APIs, React/TSX blocks and MCP. The newer [log-structure note](/zh/docs/log-structure/) describes a development schema snapshot, not a stable API contract. In particular, do not assume its task-level grouping exists in v0.4.1.
+The [v0.4.1 README](https://github.com/taichuy/1flowbase/blob/v0.4.1/README.md) documents Data Models, CRUD APIs, workflow-backed APIs, React/TSX blocks and MCP. The newer [log-structure reference](/docs/log-structure/) describes a development schema snapshot, not a stable API contract. In particular, do not assume its task-level grouping exists in v0.4.1.
 
 ## 1. Establish a supported read path
 

@@ -1,4 +1,17 @@
-# 中国大陆阿里云镜像单文件部署
+# 安装与部署上线（原生单文件 & Docker）
+
+1flowbase 提供**跨平台 Rust 预编译原生可执行程序**（Windows / macOS / Linux，免配置 Node/Python 环境、免本地源码编译）和 **Docker 一键容器化部署**（内置 PostgreSQL 18）两种部署方式，可根据使用场景任选其一。
+
+## 方式一：下载跨平台预编译原生单文件直接运行
+
+适合个人本机体验、本地 AI 网关与桌面/服务器轻量运行：
+
+1. 前往 [GitHub Releases](https://github.com/taichuy/1flowbase/releases/latest) 下载对应系统的预编译二进制压缩包（`Windows x64` / `macOS arm64 & x64` / `Linux amd64 & arm64`）。
+2. 解压后准备一个可用的 PostgreSQL（16/17/18）连接串并在环境变量或 `.env` 中配置 `DATABASE_URL` 等基础参数。
+3. 直接运行二进制文件即可同时启动后端 API 与内置控制台静态前端资源。
+
+## 方式二：Docker & 阿里云镜像一键私有化部署
+
 将本页的配置保存为一个 `compose.yaml`，运行 `docker compose up -d`，即可启动前端、后端和 PostgreSQL。三个服务的镜像均从阿里云广州仓库拉取，不需要克隆源码或在服务器上编译。
 
 适用于全新部署，支持 Linux `amd64`、`arm64` 容器。需要 Docker 和 Docker Compose v2；Docker Desktop 也可以使用。已有部署应先备份并核对 PostgreSQL 主版本，不能把其他主版本的数据目录直接用于本配置。

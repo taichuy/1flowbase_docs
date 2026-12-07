@@ -1,4 +1,4 @@
-# Exchange application logs with OTLP and Langfuse
+# Langfuse & OTLP Trace Sync
 Langfuse integration is provided by the public official [@taichuy/langfuse runtime plugin](https://github.com/taichuy/1flowbase-official-plugins/tree/main/runtime-extensions/%40taichuy/langfuse). Export **Agent Flow native chat history** and **Agent Logs collected history** to Langfuse, or import Langfuse traces into a selected **Agent Logs** application.
 
 The host owns source adapters, conversation/task/event facts, standard OTLP, and authorization. The plugin owns Langfuse APIs, conversion, pagination, and connection settings. Both sources share exchange semantics while retaining their storage responsibilities. Imports create historical log facts, without creating executable Agent Flow runs.

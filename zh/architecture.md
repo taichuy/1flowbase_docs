@@ -147,7 +147,6 @@ flowchart LR
 
 - [请求架构与调用生命周期](/zh/docs/request-lifecycle/)
 - [当前源码契约](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/interface-lifecycle.md)
-- [Console Route Registry 注册指南](/zh/docs/console-route-registry/)
 
 协议入口消费已编译的 Registry、Binding 和权限投影；调用期间冻结身份，不临时拼装路由或以 UI 隐藏代替后端授权。
 
@@ -179,18 +178,12 @@ HostExtension 是可信启动扩展；RuntimeExtension 与 CapabilityPlugin 通�
 ## 数据与前端
 
 - [PostgreSQL 树、ltree 与游标分页](/zh/docs/ordered-tree-tables/)
+- [三层日志数据表结构参考](/zh/docs/log-structure/)
 - [MCP 按需返回与详情续读](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/mcp/return-controls.md)
 - [编排节点验证诊断](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/orchestration/validation-diagnostics.md)
-- [Schema UI 分层](/zh/docs/schema-ui-layering/)
 
 后端拥有数据、权限与状态真值；前端消费同名 DTO，不承担输出兼容。PostgreSQL 负责事务与关系查询，列表分页和详情按需读取保留完整访问能力。Outbox 的领取与 fencing 保留既有事务 owner，不以新增中间件替代正确性证明。
 
-## 证据与维护
+## 文档维护与源码索引
 
-[仓库架构索引](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md)维护当前主题；[历史归档](https://github.com/taichuy/1flowbase/tree/dev/docs/architecture/archive)保存原阶段范围、命令与候选。研究稿不是实现声明。文档同步不代表部署完成，具体结果见 #2325 的冻结候选与集中 QA 记录。
-
-历史 #2325 验收：[CI 38019783631](https://github.com/taichuy/1flowbase/actions/runs/38019783631)，73 个 Rust 测试、8 个 Node 测试通过。此次结果只覆盖 #2325 的有限矩阵，不代表全仓或生产部署验收。
-
-## 文档维护
-
-[仓库索引](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md)区分当前契约、研究与历史证据。阶段权限以生命周期契约为主，诊断采集以 AI Gateway 执行证据为主；研究稿注明采纳状态，归档索引补齐 #2228。此次只同步文档，不声明重新执行产品验收。
+[仓库架构索引](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/docs/architecture/README.md)维护当前架构主题，[历史归档](https://github.com/taichuy/1flowbase/tree/dev/docs/architecture/archive)保存原阶段演进记录。阶段权限以生命周期契约为主，诊断采集以 AI Gateway 执行证据为主。

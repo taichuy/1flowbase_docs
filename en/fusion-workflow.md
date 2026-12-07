@@ -1,4 +1,4 @@
-# Fusion-Style Workflows: Publish a Multi-Model Panel as an Observable Virtual Model
+# Fusion Multi-Model Workflows
 OpenRouter Fusion made one idea much more visible: the next useful model endpoint may not be a single larger model. It may be a compound workflow made of multiple models, tools, reviewers, and synthesis steps.
 
 1flowbase is not only a model router. It lets you turn this Fusion-style pattern into a reusable, publishable, and observable virtual model endpoint. Your client calls one model name, while 1flowbase runs the full workflow behind it and records node inputs, outputs, tokens, tool callbacks, failures, and traces.

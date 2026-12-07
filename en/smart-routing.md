@@ -1,4 +1,4 @@
-# Smart LLM Routing for AI Agents: One Endpoint, Many Models
+# Smart Routing & Model Dispatch
 Most AI agent clients start with one configured model. That is convenient for setup, but it becomes limiting very quickly:
 
 ```text

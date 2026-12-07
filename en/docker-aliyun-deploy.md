@@ -1,6 +1,16 @@
-# Single file deployment from Aliyun mirrors
+# Installation & Deployment (Native Binary & Docker)
 
-[简体中文](/zh/docs/docker-aliyun-deploy/)
+1flowbase ships in two first-class deployment modes: **precompiled native Rust binaries** for Windows, macOS, and Linux (zero Node.js/Python runtime dependencies, zero local compilation) and a **one-command Docker Compose stack** (with bundled PostgreSQL 18).
+
+## Option 1: Precompiled Native Single Binary
+
+Best for workstations, personal local AI gateways, and lightweight hosts:
+
+1. Download the precompiled archive for your OS and architecture (`Windows x64`, `macOS arm64 / x64`, `Linux amd64 / arm64`) from [GitHub Releases](https://github.com/taichuy/1flowbase/releases/latest).
+2. Point `DATABASE_URL` in your `.env` or shell environment to an accessible PostgreSQL (16/17/18) instance.
+3. Run the executable directly to launch both the Rust API server and bundled console frontend in one process.
+
+## Option 2: Docker & Aliyun Mirror Single-File Deployment
 
 Save the configuration below as `compose.yaml` and run `docker compose up -d` to start Web, API and PostgreSQL. All three image repositories are hosted in Aliyun's Guangzhou region; the server does not need a source checkout or a local build.
 

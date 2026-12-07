@@ -1,7 +1,6 @@
 # Plugin composition and event delivery
 
-Repository source: [`533d8acfd`](https://github.com/taichuy/1flowbase/blob/533d8acfddb1ffdf01700d80a42ba649120a902e/docs/architecture/plugin-composition.en.md).
-This document describes current contracts, not a release acceptance claim. See the [historical #2007 test inventory](https://github.com/taichuy/1flowbase/blob/533d8acfddb1ffdf01700d80a42ba649120a902e/docs/architecture/archive/2007/plugin-composition-test-batch.md) for that stage's commands. Later namespaced event contracts are described in the [invocation lifecycle](/zh/docs/request-lifecycle/); Create → A → B/C below is a concrete example.
+This document describes the current plugin composition and event delivery contracts. Namespaced event contracts are further detailed in the [invocation lifecycle](/docs/request-lifecycle/); `Create → A → B/C` below illustrates the concrete flow.
 
 ## Governance and authorization
 

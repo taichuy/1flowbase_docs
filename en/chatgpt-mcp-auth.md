@@ -1,6 +1,4 @@
-# Connect 1flowbase to ChatGPT with OAuth and an API key
-
-[中文](/zh/docs/chatgpt-mcp-auth/) | English
+# ChatGPT & External Client MCP Auth
 
 Enter your MCP server URL in ChatGPT and select **OAuth**. ChatGPT discovers the authentication endpoints and opens the **1flowbase authorization page**, where you enter your **1flowbase user API key** and approve the connection.
 

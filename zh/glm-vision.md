@@ -1,6 +1,4 @@
-# 让 GLM-5.2 在 Claude Code 里看图：用 1flowbase 给文本模型挂载多模态工具
-
-[English version](/docs/glm-vision/)
+# 给纯文本模型挂载多模态看图工具
 
 GLM-5.2 最近在 Claude Code、OpenCode、Cline 等 Coding Agent 场景里热度很高。它适合长上下文、工程任务和代码推理，但在很多 Agent 客户端接入链路里，GLM-5.2 仍然应该被当作文本优先的 coding model 使用。例如 Z.ai 官方切换模型文档在 Cline 配置里明确提示关闭图片支持。
 

@@ -1,4 +1,4 @@
-# Streaming Privacy Masking Architecture
+# Streaming Reversible PII Masking
 
 ## Overview
 

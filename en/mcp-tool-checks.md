@@ -1,3 +1,5 @@
+# Three Checks Before You Let an Agent Call a Tool
+
 *A practical 1flowbase MCP walkthrough*
 
 An agent finds a tool called “create page.” Should it call it? A name and a short description leave several questions open: what arguments are valid, which application receives them, what authority the caller has, and how a large response will be delivered. Those questions deserve separate checks before execution.

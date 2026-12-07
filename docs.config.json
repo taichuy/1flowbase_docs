@@ -18,8 +18,8 @@
     {
       "id": "quickstart",
       "title": {
-        "zh": "开始",
-        "en": "Getting Started"
+        "zh": "快速开始",
+        "en": "Quickstart"
       },
       "categories": [
         {
@@ -74,8 +74,8 @@
     {
       "id": "guide",
       "title": {
-        "zh": "使用手册",
-        "en": "User Manual"
+        "zh": "使用教程",
+        "en": "User Tutorials"
       },
       "categories": [
         {
@@ -155,8 +155,8 @@
     {
       "id": "developer",
       "title": {
-        "zh": "开发文档",
-        "en": "Developer Docs"
+        "zh": "手册和开发文档",
+        "en": "Manual & Developer Docs"
       },
       "categories": [
         {
@@ -227,8 +227,8 @@
     {
       "id": "tutorials",
       "title": {
-        "zh": "实战教程",
-        "en": "Tutorials"
+        "zh": "场景实战",
+        "en": "Scenario Guides"
       },
       "categories": [
         {

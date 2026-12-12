@@ -11,7 +11,7 @@ This is a source-grounded evaluation procedure, not a completed installation tes
 - [ ] Set an acceptable test-usage budget with the provider account owner
 - [ ] Keep application keys, provider credentials and installer output private
 
-Use the [official installation instructions](https://github.com/taichuy/1flowbase#installation-or-upgrade) and the [deployment guide for your release](https://github.com/taichuy/1flowbase/blob/v0.4.1/docker/README.md). The moving installer obtains main deployment files and can use `latest` images; it is not a pinned v0.4.1 installation. Confirm services actually started rather than assuming configuration-file creation means readiness.
+Use the [official installation instructions](https://github.com/taichuy/1flowbase#quick-start) and the [deployment guide for your release](https://github.com/taichuy/1flowbase/blob/v0.4.1/docker/README.md). The moving installer obtains main deployment files and can use `latest` images; it is not a pinned v0.4.1 installation. Confirm services actually started rather than assuming configuration-file creation means readiness.
 
 ## 2. Publish the smallest model path
 
@@ -41,9 +41,9 @@ Evaluate streaming, tool calls, images, cancellation and concurrent requests sep
 
 Next, choose one documented extension:
 
-- [Vision model mounting](/docs/glm-vision/)
-- [Fusion multi-model review](/docs/fusion-workflow/)
-- [Smart routing with branch tools](/docs/smart-routing/)
+- [Vision model mounting](https://1flowbase.taichuy.com/docs/glm-vision/)
+- [Fusion multi-model review](https://1flowbase.taichuy.com/docs/fusion-workflow/)
+- [Smart routing with branch tools](https://1flowbase.taichuy.com/docs/smart-routing/)
 
 Compare the same representative prompts before and after. Include failures and repeated attempts in your latency and usage review. Do not promise automatic failover or cost savings merely because multiple models are configured.
 
@@ -53,4 +53,4 @@ Record the version, client/protocol, successful cases, failed cases, unavailable
 
 Before real data or production exposure, assign owners for access control, HTTPS, retention, backups, upgrades and provider data handling. A self-hosted gateway can still send requests to cloud providers.
 
-If the next need is a team investigation queue, continue with [Prototype an AI Run Review App](/docs/run-review-evaluation/). For cost inspection, use the [Token BOM guide](/docs/token-bom/).
+If the next need is a team investigation queue, continue with [Prototype an AI Run Review App](https://1flowbase.taichuy.com/docs/run-review-evaluation/). For cost inspection, use the [Token BOM guide](https://1flowbase.taichuy.com/docs/token-bom/).

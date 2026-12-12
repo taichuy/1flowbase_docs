@@ -1,6 +1,6 @@
 # GitHub 登录与账号绑定
 
-[返回插件扩展](/zh/docs/plugin-extensions/) · [插件源码](https://github.com/taichuy/1flowbase-official-plugins/tree/main/runtime-extensions/@taichuy/github-login)
+[返回插件扩展](https://1flowbase.taichuy.com/zh/docs/plugin-extensions/) · [插件源码](https://github.com/taichuy/1flowbase-official-plugins/tree/main/runtime-extensions/@taichuy/github-login)
 
 在认证中心新建 GitHub 登录入口后，用户在登录方式列表点击“GitHub”即可直接发起授权，完成后进入 1flowbase。管理员可以决定是否允许新用户注册，以及首次注册时要求 GitHub 账号已注册满几年。
 
@@ -37,13 +37,13 @@ API_AUTH_PUBLIC_ORIGIN=https://1flowbase.taichuy.cn
 
 本文验证的开发构建仍报告版本号 `0.5.7`，本机使用独立的 `0.1.0-dev.20261020.4` 验收包，通过正式上传和启用流程安装。该本地上传流程实际只要求确认自构建包的风险，没有出现版本兼容性确认。官方目录会依据插件声明的最低宿主版本检查兼容性；若使用已包含认证改动的开发构建，需先核对源码再处理其兼容性提示。普通已发行 `v0.5.7` 用户应升级宿主，确认提示不能替代缺失能力。
 
-![扩展中心中的 GitHub 登录插件，完整 PC 页面](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/01-extension-center.png)
+![扩展中心中的 GitHub 登录插件，完整 PC 页面](../assets/docs/github-login/01-extension-center.png)
 
 ## 2. 从认证模板新建登录入口
 
 打开 **设置 → 认证中心**（`/settings/auth-center`），点击新建，认证类型选择 **GitHub**，填写入口名称并保存。
 
-![认证中心选择 GitHub 登录模板，完整 PC 页面](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/02-create-entry.png)
+![认证中心选择 GitHub 登录模板，完整 PC 页面](../assets/docs/github-login/02-create-entry.png)
 
 打开新入口的配置表单：
 
@@ -59,13 +59,13 @@ API_AUTH_PUBLIC_ORIGIN=https://1flowbase.taichuy.cn
 
 插件默认关闭新用户注册。如果希望 GitHub 首次登录创建独立的本站账号，请明确开启“允许新用户注册”；新账号使用普通成员权限。已有账号则可以保持注册关闭，登录后主动绑定 GitHub。
 
-![GitHub 认证入口完整配置示例，客户端 ID 为示例值，密钥不回显](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/03-configuration.png)
+![GitHub 认证入口完整配置示例，客户端 ID 为示例值，密钥不回显](../assets/docs/github-login/03-configuration.png)
 
 ## 3. 管理个人登录方式
 
 进入 **个人中心 → 安全设置**（`/me/security`）。默认打开 **账号密码** 标签；启用的认证插件会声明自己的标签，例如 **GitHub**。同一插件的多个登录入口归在同一个标签内。
 
-![默认账号密码标签，完整 PC 页面](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/06-password-tab.png)
+![默认账号密码标签，完整 PC 页面](../assets/docs/github-login/06-password-tab.png)
 
 账号密码是宿主内置登录方式。该标签直接显示 **旧密码、新密码、确认新密码** 表单，校验旧密码后修改本站登录密码；成功后当前会话失效，需要重新登录。
 
@@ -77,7 +77,7 @@ GitHub 登录与绑定在 **GitHub** 标签独立管理，账号密码表单不�
 
 GitHub 标签显示当前绑定状态、GitHub 账号、昵称、头像、个人主页及绑定时间。插件或入口停用后，历史绑定信息仍可见，但不能用它登录或验证身份。
 
-![个人安全设置中的 GitHub 标签，完整 PC 页面](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/04-link-account.png)
+![个人安全设置中的 GitHub 标签，完整 PC 页面](../assets/docs/github-login/04-link-account.png)
 
 ### 解绑和恢复
 
@@ -93,7 +93,7 @@ GitHub 标签显示当前绑定状态、GitHub 账号、昵称、头像、个人
 
 若直接打开 GitHub 入口链接，或站点只有这一个登录入口，页面会显示一个 GitHub 按钮，由用户点击发起。取消授权或登录失败后不会自动跳转重试。
 
-![登录方式列表中的 GitHub 入口，完整 PC 页面](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/05-sign-in.png)
+![登录方式列表中的 GitHub 入口，完整 PC 页面](../assets/docs/github-login/05-sign-in.png)
 
 ## 注册规则如何生效
 

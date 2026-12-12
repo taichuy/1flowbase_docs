@@ -278,30 +278,11 @@ Protocol：Claude-compatible Messages API 或 OpenAI-compatible API
 **成本变高怎么办？**
 只在用户提供图片或明确要求视觉分析时调用视觉工具。普通文本代码任务仍然走 GLM-5.2 主路径。
 
-## 相关搜索词
+## 如何证明走的是看图工具？
 
-这篇教程覆盖这些搜索需求：
+用两次请求做对照。先发送一段不带图片的普通代码问题，再附上一张自己制作的测试图，图中放一段没有写进提示词的随机文字。第二次请模型读出这段文字，并说明它在图片中的位置。
 
-```text
-GLM 5.2 看图
-GLM 5.2 图片兼容
-GLM 5.2 多模态
-GLM 不能读 PNG
-Claude Code 看图
-Claude Code 多模态
-GLM-5V-Turbo Claude Code
-GLM-5V-Turbo 视觉编程
-看图写代码
-截图复刻
-设计稿还原
-AI Agent 看图
-给 GLM 装眼睛
-OpenAI 兼容接口
-Claude 兼容接口
-1flowbase 虚拟模型网关
-1flowbase 多模型工作流
-视觉模型 + 文本模型
-```
+在执行轨迹中核对第二次请求的 `media`、工具调用与视觉模型输出。若工具返回正确文字而主模型遗漏，检查汇总步骤。若纯文本请求也调用视觉模型，检查拦截条件。测试图请避开客户信息和真实凭据。
 
 ## 核心价值
 
@@ -317,9 +298,9 @@ GLM-5V-Turbo 或其他视觉模型负责看图。
 
 如果这篇是你的入口，下一步通常会关心成本、路由或多模型组合：
 
-- [Claude Code Agent 的 Token BOM：看清一次运行的钱花在哪里](/zh/docs/token-bom/)：查看图片工作流的 tokens、cache hit、工具调用、延迟和失败步骤。
-- [智能路由：一个模型接口，自动切换到合适的大模型](/zh/docs/smart-routing/)：把图片检查、便宜子任务、强模型推理和 fallback 放在同一个客户端接口背后。
-- [Fusion 风格工作流：把多模型评审团发布成一个可观测的虚拟模型](/zh/docs/fusion-workflow/)：把多个模型视角组合成一个可观测的虚拟模型。
+- [Claude Code Agent 的 Token BOM：看清一次运行的钱花在哪里](https://1flowbase.taichuy.com/zh/docs/token-bom/)：查看图片工作流的 tokens、cache hit、工具调用、延迟和失败步骤。
+- [智能路由：一个模型接口，自动切换到合适的大模型](https://1flowbase.taichuy.com/zh/docs/smart-routing/)：把图片检查、便宜子任务、强模型推理和 fallback 放在同一个客户端接口背后。
+- [Fusion 风格工作流：把多模型评审团发布成一个可观测的虚拟模型](https://1flowbase.taichuy.com/zh/docs/fusion-workflow/)：把多个模型视角组合成一个可观测的虚拟模型。
 
 ## 相关链接
 

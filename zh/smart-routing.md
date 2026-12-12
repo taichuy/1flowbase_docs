@@ -261,31 +261,11 @@ fallback 事件
 **工作流难以信任。**  
 增加路由决策输出，并在修改路由 prompt 或分支模型后，用一小组真实任务做 replay。
 
-## 这篇教程覆盖的搜索词
+## 为什么换了便宜的模型，账单却没下降？
 
-如果你在搜索下面这些问题，这篇教程就是对应场景：
+选取几条有代表性的任务，保留同一份输入、工具权限和输出要求。分别运行固定模型与智能路由，按任务比较所有调用的合计费用、耗时和完成情况。把路由判断、重试、回退与汇总的调用都算进去。
 
-```text
-智能路由
-大模型智能路由
-LLM router
-model router
-dynamic model routing
-AI agent model routing
-每条消息选择模型
-每个任务选择模型
-OpenAI-compatible endpoint
-OpenAI-compatible proxy
-Claude Code 模型路由
-Codex 模型路由
-Cursor 模型路由
-工作流虚拟模型接口
-多模型 Agent 工作流
-模型路由可观测性
-LLM 路由成本归因
-路由决策日志
-一个接口多个模型
-```
+例如，主模型原本一次就能完成的格式转换，经过一次路由判断和一次汇总后，额外的输入可能抵消分支模型的单价优势。先检查[每次调用的 Token 明细](https://1flowbase.taichuy.com/zh/docs/token-bom/)，再决定哪些任务值得路由。
 
 ## 核心思想
 
@@ -300,6 +280,6 @@ LLM 路由成本归因
 ## 相关链接
 
 - [1flowbase 仓库](https://github.com/taichuy/1flowbase)
-- [Claude Code Agent 的 Token BOM：看清一次运行的钱花在哪里](/zh/docs/token-bom/)
-- [让 GLM-5.2 在 Claude Code 里看图：用 1flowbase 给文本模型挂载多模态工具](/zh/docs/glm-vision/)
-- [Fusion 风格工作流：把多模型评审团发布成一个可观测的虚拟模型](/zh/docs/fusion-workflow/)
+- [Claude Code Agent 的 Token BOM：看清一次运行的钱花在哪里](https://1flowbase.taichuy.com/zh/docs/token-bom/)
+- [让 GLM-5.2 在 Claude Code 里看图：用 1flowbase 给文本模型挂载多模态工具](https://1flowbase.taichuy.com/zh/docs/glm-vision/)
+- [Fusion 风格工作流：把多模型评审团发布成一个可观测的虚拟模型](https://1flowbase.taichuy.com/zh/docs/fusion-workflow/)

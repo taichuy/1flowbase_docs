@@ -1,4 +1,33 @@
-# Streaming Reversible PII Masking
+# Mask Sensitive Data in an AI Gateway and Verify Streaming Responses
+
+Enable privacy masking and bind a rule to the workflow or provider instance that sends the request. Use a synthetic project ID to verify what leaves the gateway, what the client sees and what the gateway saves locally.
+
+## Test a custom rule with a project ID
+
+1. Check that `@taichuy/privacy-masking` is installed and enabled. Open **Settings → Privacy masking** at `/settings/privacy-masking`.
+2. Add a custom regex rule `EXP-[0-9]{3}` with placeholder kind `PROJECT`. This teaching example covers a deliberately narrow format.
+3. Bind the rule to a test workflow or provider instance. Save the policy and preview `Repeat EXP-042 exactly`. Try `Repeat EXP-AB exactly` as a negative control.
+4. Send a request through the same binding. Inspect the request at a test upstream you control. A preview only tests the match. A model response by itself cannot establish what the provider received.
+5. Test with **Restore output** enabled and disabled in separate runs. Compare the response, the run record and the masking audit record.
+
+| Check | `restore_output = true` | `restore_output = false` |
+| --- | --- | --- |
+| Upstream prompt | `Repeat {{PROJECT_k7df5q2m}} exactly` | The same ID is masked |
+| Client, if the model echoes the placeholder | `EXP-042` | The placeholder remains |
+| Local run input | Ordinary persistence can retain the original value | For a call with a run ID, protected inputs, titles and related snapshots are rewritten before the call |
+| Independent collector logs | Manage separately | Manage separately |
+
+The eight-character suffix is illustrative. Your workspace will generate its own value. The default email rule exempts certain example domains, including `example.com`, so an address on that domain is a poor positive test.
+
+## What happens at an SSE chunk boundary?
+
+Have a controlled upstream return `{{PROJECT_k7` and `df5q2m}}` in two chunks. With restoration enabled and a valid mapping, the client should see `EXP-042`. If the model drops or modifies the placeholder, the gateway cannot reconstruct a missing token.
+
+## What remains outside the rule?
+
+Protection depends on the selected bindings, supported fields and actual matches. Review existing backups, client files, unmatched text and independent uploads separately. New rules do not retroactively clean historical data. Even a masked audit snippet can contain adjacent text outside the match. Restrict access to those records.
+
+See the [privacy gateway example](https://1flowbase.taichuy.com/templates/enterprise-ai-privacy-gateway/), [collector scope](https://1flowbase.taichuy.com/docs/agent-logs-local/) and [host implementation notes](https://github.com/taichuy/1flowbase/blob/main/docs/architecture/privacy-masking.md).
 
 ## Overview
 

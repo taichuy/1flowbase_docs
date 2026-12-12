@@ -261,30 +261,11 @@ Use smart routing only for tasks that need it. Keep ordinary chat, simple format
 **The workflow is hard to trust.**  
 Add route decision output and replay a small set of real tasks after changing the route prompt or branch model.
 
-## Search terms this guide covers
+## Why did a cheaper route fail to lower the bill?
 
-This guide is relevant if you are searching for:
+Replay a small set of representative tasks with the same inputs, tool permissions and output requirements. Compare total cost, latency and completion for a fixed model and a routed workflow. Count the routing decision, retries, fallback calls and synthesis.
 
-```text
-smart LLM routing
-LLM router for AI agents
-dynamic model routing
-model router
-AI agent model routing
-per-message model selection
-per-task model selection
-OpenAI-compatible endpoint
-OpenAI-compatible proxy
-Claude Code model routing
-Codex model routing
-Cursor model routing
-workflow-backed model endpoint
-multi-model agent workflow
-model routing observability
-cost attribution for LLM routing
-route decision trace
-one endpoint many models
-```
+For example, a formatting task that took one model call may now incur a classification and a synthesis call as well. Compare [per-call token costs](https://1flowbase.taichuy.com/docs/token-bom/) before expanding the route to more tasks.
 
 ## Core idea
 
@@ -299,6 +280,6 @@ If you are building AI agents, coding agents, or model-powered products, smart r
 ## Related links
 
 - [1flowbase repository](https://github.com/taichuy/1flowbase)
-- [Token Bill of Materials for Claude Code Agents](/docs/token-bom/)
-- [Make GLM-5.2 See Images in Claude Code with 1flowbase](/docs/glm-vision/)
-- [Fusion-Style Workflows: Publish a Multi-Model Panel as an Observable Virtual Model](/docs/fusion-workflow/)
+- [Token Bill of Materials for Claude Code Agents](https://1flowbase.taichuy.com/docs/token-bom/)
+- [Make GLM-5.2 See Images in Claude Code with 1flowbase](https://1flowbase.taichuy.com/docs/glm-vision/)
+- [Fusion-Style Workflows: Publish a Multi-Model Panel as an Observable Virtual Model](https://1flowbase.taichuy.com/docs/fusion-workflow/)

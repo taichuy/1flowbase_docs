@@ -1,18 +1,42 @@
-# Installation & Deployment (Native Binary & Docker)
+# Install 1flowbase on Windows, macOS or Linux, or Deploy with Docker
 
-1flowbase ships in two first-class deployment modes: **precompiled native Rust binaries** for Windows, macOS, and Linux (zero Node.js/Python runtime dependencies, zero local compilation) and a **one-command Docker Compose stack** (with bundled PostgreSQL 18).
+For a workstation, unpack the native distribution. It includes the Rust service, web console and PostgreSQL 18. It runs without a separate database installation, Docker or Node.js. Teams already using containers can use Docker Compose.
 
-## Option 1: Precompiled Native Single Binary
+| Distribution | Default console | Start command |
+| --- | --- | --- |
+| Native package | `http://127.0.0.1:7800` | Open `1flowbase.exe` on Windows or run `./start.sh` on macOS and Linux |
+| Docker Compose | `http://localhost:3100` | Run `docker compose up -d` in the configuration directory |
 
-Best for workstations, personal local AI gateways, and lightweight hosts:
+## Choose the native package
 
-1. Download the precompiled archive for your OS and architecture (`Windows x64`, `macOS arm64 / x64`, `Linux amd64 / arm64`) from [GitHub Releases](https://github.com/taichuy/1flowbase/releases/latest).
-2. Point `DATABASE_URL` in your `.env` or shell environment to an accessible PostgreSQL (16/17/18) instance.
-3. Run the executable directly to launch both the Rust API server and bundled console frontend in one process.
+Select an archive from the [latest release](https://github.com/taichuy/1flowbase/releases/latest). Check About This Mac on macOS or run `uname -m` on Linux to identify the processor.
 
-## Option 2: Docker & Aliyun Mirror Single-File Deployment
+| System and processor | Download |
+| --- | --- |
+| Windows x64 | [`1flowbase-windows-x64.zip`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-windows-x64.zip) |
+| macOS Apple Silicon (arm64) | [`1flowbase-macos-arm64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-macos-arm64.tar.gz) |
+| macOS Intel (x64) | [`1flowbase-macos-x64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-macos-x64.tar.gz) |
+| Linux x86_64 | [`1flowbase-linux-x64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-linux-x64.tar.gz) |
+| Linux arm64 | [`1flowbase-linux-arm64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-linux-arm64.tar.gz) |
 
-Save the configuration below as `compose.yaml` and run `docker compose up -d` to start Web, API and PostgreSQL. All three image repositories are hosted in Aliyun's Guangzhou region; the server does not need a source checkout or a local build.
+### First launch
+
+1. Extract the entire archive into a writable directory. Keep the executable alongside `api/`, `web/`, `postgres/` and the hidden `.env` file.
+2. Edit `.env` beside the executable and set a strong, unique `BOOTSTRAP_ROOT_PASSWORD` before the first run. The initial account is `root`. Changing bootstrap variables later does not reset an existing account.
+3. Double-click `1flowbase.exe` on Windows or run `./start.sh` as a regular user in the extracted directory on Linux or macOS. Leave the terminal open. The console opens at `http://127.0.0.1:7800`.
+4. Sign in and [archive existing Claude Code and Codex sessions](https://1flowbase.taichuy.com/docs/agent-logs-local/) or [publish your first gateway model](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/).
+
+If startup fails, check the terminal output, directory permissions and port conflicts. The console uses `7800` and the bundled PostgreSQL service listens locally on `35432`. Update `API_ALLOWED_ORIGINS` if you change `API_SERVER_ADDR`. See the [native distribution reference](https://github.com/taichuy/1flowbase/blob/main/docker/native/README.md).
+
+### Stop, back up and upgrade
+
+Press Ctrl+C and wait for PostgreSQL to stop. Back up the original `.env`, `data/` and any external storage together. The first run writes database credentials and generated encryption keys to `.env`. Keep this file private.
+
+Run `upgrade.cmd` on Windows or `./upgrade.sh` on macOS and Linux in the existing installation directory. The updater preserves configuration and data but has no automatic backup or rollback. A PostgreSQL major version change requires a separate migration.
+
+## Deploy with Docker Compose and Aliyun mirrors
+
+Save the configuration below as `compose.yaml`, set the administrator password as shown below, then run `docker compose up -d` to start Web, API and PostgreSQL. All three image repositories are hosted in Aliyun's Guangzhou region; the server does not need a source checkout or a local build.
 
 This recipe is for a fresh installation using Linux `amd64` or `arm64` containers. Install Docker and Docker Compose v2, or use Docker Desktop. Before adapting an existing deployment, back up its data and verify its PostgreSQL major version. Data from another PostgreSQL major version cannot be reused directly.
 
@@ -30,7 +54,9 @@ Startup checks remote image tags. The first launch generates a database password
 
 ## Save the configuration
 
-Create an empty directory and save the complete block below as `compose.yaml`. Alternatively, download the [raw configuration](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/deployment/compose.aliyun.yaml) and rename it to `compose.yaml`.
+Create an empty directory and save the complete block below as `compose.yaml`. It publishes the web console on the host loopback address for a local test. The [upstream file](https://raw.githubusercontent.com/taichuy/1flowbase/main/docker/deployment/compose.aliyun.yaml) uses a different port binding. If you use that file, apply the loopback mapping below and set a private password before starting the services.
+
+> Create a private `.env` next to `compose.yaml` and set `BOOTSTRAP_ROOT_PASSWORD` to a unique, strong password. This example takes the [upstream configuration](https://github.com/taichuy/1flowbase/blob/main/docker/deployment/compose.aliyun.yaml) and requires an explicit password. Keep secrets out of source control.
 
 ```yaml
 name: 1flowbase
@@ -51,6 +77,7 @@ services:
       API_COOKIE_SECURE: ${API_COOKIE_SECURE:-false}
       API_DATABASE_POOL_MAX_CONNECTIONS: '5'
       API_ENV: production
+      API_LOCAL_TERMINAL_DISABLED: ${API_LOCAL_TERMINAL_DISABLED:-true}
       API_HOST_EXTENSION_DROPIN_ROOT: /app/api/plugins/host-extension/dropins
       API_OFFICIAL_EXTENSION_ARTIFACT_DOWNLOAD_TIMEOUT_SECONDS: '300'
       API_OFFICIAL_EXTENSION_CATALOG_REQUEST_TIMEOUT_SECONDS: '8'
@@ -122,9 +149,10 @@ services:
     image: ${FLOWBASE_REGISTRY:-crpi-hwltzgye5cs5bk40.cn-guangzhou.personal.cr.aliyuncs.com}/${FLOWBASE_WEB_REPOSITORY:-taichuy/1flowbase-web}:${FLOWBASE_WEB_VERSION:-latest}
     pull_policy: always
     ports:
-    - ${WEB_PORT:-3100}:80
+    - "127.0.0.1:${WEB_PORT:-3100}:80"
     restart: unless-stopped
     volumes:
+    - ./web/nginx:/config/nginx
     - ./web/external-npm:/usr/share/nginx/html/external-npm:ro
   init:
     image: ${FLOWBASE_REGISTRY:-crpi-hwltzgye5cs5bk40.cn-guangzhou.personal.cr.aliyuncs.com}/${FLOWBASE_API_REPOSITORY:-taichuy/1flowbase-api-server}:${FLOWBASE_API_SERVER_VERSION:-latest}
@@ -142,7 +170,7 @@ services:
     restart: 'no'
     environment:
       BOOTSTRAP_ROOT_ACCOUNT: ${BOOTSTRAP_ROOT_ACCOUNT:-root}
-      BOOTSTRAP_ROOT_PASSWORD: ${BOOTSTRAP_ROOT_PASSWORD:-change-me-root-password}
+      BOOTSTRAP_ROOT_PASSWORD: ${BOOTSTRAP_ROOT_PASSWORD:?Set BOOTSTRAP_ROOT_PASSWORD in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       API_PROVIDER_SECRET_MASTER_KEY: ${API_PROVIDER_SECRET_MASTER_KEY:-}
 ```
@@ -157,7 +185,7 @@ docker compose up -d
 
 If your machine provides the standalone Compose v2 binary, use `docker-compose up -d`.
 
-Open `http://localhost:3100`, or `http://SERVER_IP:3100` for a remote server. The initial account is `root` with password `change-me-root-password`; change it after signing in. You can set your own initial password in `.env` before the first launch.
+Open `http://localhost:3100` and sign in as `root` with the password you configured before first launch. Configure HTTPS and access controls before exposing the console remotely.
 
 Check service state and API health:
 
@@ -195,7 +223,7 @@ FLOWBASE_WEB_REPOSITORY=taichuy/1flowbase-web
 FLOWBASE_POSTGRES_REPOSITORY=taichuy/postgres
 ```
 
-Set `API_COOKIE_SECURE=true` for a browser-facing HTTPS endpoint, including HTTPS terminated by an outer reverse proxy. For cross-origin API access, set `API_ALLOWED_ORIGINS` to the actual site origin, such as `http://SERVER_IP:3100`.
+After a port change, include the actual origin, such as `http://127.0.0.1:33100`, in `API_ALLOWED_ORIGINS`. For remote access, configure an HTTPS reverse proxy on the host with access controls. Set `API_COOKIE_SECURE=true` and configure the exact public origin, such as `https://flow.example.com`.
 
 ## Upgrade and preserve data
 

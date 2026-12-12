@@ -31,8 +31,6 @@ Architecture invariants are separate from implementation coverage and candidate 
 
 Crate ownership and allowed dependencies are maintained in [crates/AGENTS.md](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/AGENTS.md), with Host rules in [api/AGENTS.md](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/AGENTS.md). Documentation synchronization does not authorize new runtime behavior, permissions or transaction semantics.
 
-<a id="ingress-and-ownership"></a>
-
 ## Ingress and ownership
 
 ### API compilation boundaries and the two Kernels
@@ -69,8 +67,6 @@ These are disjoint endpoint categories, not a restriction to one Binding per Int
 HTTP/SSE/WebSocket and MCP/WebMCP retain their input, error and streaming contracts. WebMCP owns its outer lifecycle; downstream invocations are related by lineage and cannot finalize it on its behalf. A runtime worker is an execution target after Dispatch; a background worker or scheduler is an active caller. Their complete ingress set, System Principal and durable retry/ACK responsibilities require explicit ownership and evidence.
 
 Source entry points: [route assembly](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/api/kernel/src/slices/console_contracts/external_route_assembly.rs), [endpoint catalog](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/api/kernel/src/slices/console_contracts/external_endpoint_catalog.rs), [WebMCP interface](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/api/mcp/src/routes/webmcp/interface.rs).
-
-<a id="contracts-and-identity"></a>
 
 ## Contracts and identity
 
@@ -117,8 +113,6 @@ Dispatch-time: Attempt / Handler / Target / Artifact / Runtime / Worker generati
 ```
 
 In-flight calls retain their snapshot. A dispatched target/generation cannot be overwritten; retry has a new Attempt identity and increasing ordinal. This invariant does not itself implement durable retry scheduling or full attempt-history aggregation.
-
-<a id="execution-and-extensions"></a>
 
 ## Execution and extensions
 
@@ -188,8 +182,6 @@ First enable or explicit version switch creates a template application identity 
 
 Each process retains immutable assembly identity. Navigation, plugin operations and template source share a version gate: an old process cannot combine a new template applied by another process with its old backend. Multi-node gating does not promise atomic cluster-wide cutover. Editing and enable/upgrade flows explain overwrite timing. Business configuration, credentials and roles are outside template replacement.
 
-<a id="finalization-and-delivery"></a>
-
 ## Finalization and delivery
 
 Invocation terminal, business transaction commit/rollback and protocol delivery/ACK have independent owners. The Kernel records invocation outcome; the transaction owner commits business changes and required Outbox facts atomically; adapters record projection/delivery. A committed business effect is not undone because projection fails. Completion is not subscriber ACK.
@@ -221,8 +213,6 @@ Explicit business cancel API
 Disconnect does not automatically cancel business work, and business cancellation does not guarantee that a remote provider stops computing. This architecture does not add `response.cancel` to Responses WebSocket; explicit cancellation uses the existing Native API. Outbox lease/retry/deduplication/per-subscriber ACK and PluginData local idempotency remain with their respective owners, not an implicit global exactly-once guarantee.
 
 Sources: [finalization](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/interface-runtime/src/finalization.rs), [stream ownership](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/interface-runtime/src/stream.rs), [WebSocket bridge](https://github.com/taichuy/1flowbase/blob/2cd98f7d614536d9c323fe5dafcf9b08472ea827/api/crates/api/public-gateway/src/routes/application_public_api/responses_websocket/turn_bridge.rs).
-
-<a id="equivalence-and-evidence"></a>
 
 ## Equivalence and evidence
 

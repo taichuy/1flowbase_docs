@@ -9,8 +9,6 @@ Prefer established algorithms, data structures and mathematical models, using ex
 
 The Host and shared SDK own generic message dispatch, child-process notifications, cancellation and lifecycle management. Plugins own their business/provider adaptation.
 
-<a id="logical-layers"></a>
-
 ## Logical layers
 
 The main business-call path is **ingress → invocation governance → business → execution/storage**. `api-server` composes these responsibilities. Solid arrows below show major calls and execution paths; the dotted arrow shows startup composition. This is a responsibility view, not a complete Cargo dependency graph or a requirement to traverse every box. Protocol and operational control endpoints retain their own classification.

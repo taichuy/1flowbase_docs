@@ -270,25 +270,11 @@ Check that the required `media` input exists. In the Linux.do demo, missing medi
 **The workflow is too expensive.**
 Only call the vision tool when image media exists or when the user explicitly asks for visual analysis. Keep normal text-only coding requests on the GLM-5.2 main path.
 
-## Search terms this guide covers
+## How can I verify that the vision tool ran?
 
-This guide is relevant if you are searching for:
+Send a plain coding question first. Then attach a synthetic image containing a short random phrase absent from the prompt. Ask for the phrase and its location in the image.
 
-```text
-GLM-5.2 image compatibility
-GLM 5.2 Claude Code vision
-GLM cannot read PNG
-make GLM see images
-GLM-5.2 multimodal workflow
-GLM-5V-Turbo Claude Code
-Claude Code image input
-Claude Code multimodal model
-OpenAI compatible vision endpoint
-Claude compatible virtual model
-1flowbase virtual model gateway
-1flowbase multimodal workflow
-vision model before text model
-```
+Compare the two traces. Check the `media` input, tool call and vision response in the second run. If the tool found the phrase but the final response missed it, inspect synthesis. If the text-only control also triggered vision, inspect the interception condition. Keep customer data and real credentials out of the test.
 
 ## Core idea
 
@@ -304,9 +290,9 @@ If you are using GLM-5.2 in Claude Code and need image understanding, do not wai
 
 If this guide was your entry point, the next question is usually cost, routing, or multi-model composition:
 
-- [Token Bill of Materials for Claude Code Agents](/docs/token-bom/): see where the image workflow spent tokens, cache hits, tool calls, latency, and failed steps.
-- [Smart LLM Routing for AI Agents](/docs/smart-routing/): route image inspection, cheap subtasks, strong reasoning, and fallback behind one client endpoint.
-- [Fusion-Style Workflows](/docs/fusion-workflow/): turn multiple model perspectives into one observable virtual model.
+- [Token Bill of Materials for Claude Code Agents](https://1flowbase.taichuy.com/docs/token-bom/): see where the image workflow spent tokens, cache hits, tool calls, latency, and failed steps.
+- [Smart LLM Routing for AI Agents](https://1flowbase.taichuy.com/docs/smart-routing/): route image inspection, cheap subtasks, strong reasoning, and fallback behind one client endpoint.
+- [Fusion-Style Workflows](https://1flowbase.taichuy.com/docs/fusion-workflow/): turn multiple model perspectives into one observable virtual model.
 
 ## Related links
 

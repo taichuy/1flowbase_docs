@@ -11,7 +11,7 @@
 - [ ] 与供应商账号负责人确定允许的测试用量预算
 - [ ] 私密保存应用密钥、供应商凭据与安装器输出
 
-使用[官方安装说明](https://github.com/taichuy/1flowbase#installation-or-upgrade)和[对应版本的部署文档](https://github.com/taichuy/1flowbase/blob/v0.4.1/docker/README.md)。滚动安装器取得 main 部署文件，并可能使用 `latest` 镜像，不能视为固定 v0.4.1 安装。确认服务确实启动，不要把生成配置文件当作服务就绪。
+使用[官方安装说明](https://github.com/taichuy/1flowbase#quick-start)和[对应版本的部署文档](https://github.com/taichuy/1flowbase/blob/v0.4.1/docker/README.md)。滚动安装器取得 main 部署文件，并可能使用 `latest` 镜像，不能视为固定 v0.4.1 安装。确认服务确实启动，不要把生成配置文件当作服务就绪。
 
 ## 2. 发布最小模型路径
 
@@ -41,9 +41,9 @@
 
 随后只选一个已有扩展：
 
-- [视觉模型挂载](/zh/docs/glm-vision/)
-- [Fusion 多模型评审](/zh/docs/fusion-workflow/)
-- [带分支工具的智能路由](/zh/docs/smart-routing/)
+- [视觉模型挂载](https://1flowbase.taichuy.com/zh/docs/glm-vision/)
+- [Fusion 多模型评审](https://1flowbase.taichuy.com/zh/docs/fusion-workflow/)
+- [带分支工具的智能路由](https://1flowbase.taichuy.com/zh/docs/smart-routing/)
 
 用同一组代表性提示比较前后效果，把失败和重复尝试纳入延迟与用量统计。不能仅因配置了多个模型就宣称自动故障切换或降低成本。
 
@@ -53,4 +53,4 @@
 
 在处理真实数据或对外提供服务前，为访问控制、HTTPS、数据保留、备份、升级和供应商数据处理分配负责人。自托管网关仍可能把请求发送到云供应商。
 
-若下一步是团队调查队列，继续阅读[构建 AI 运行评审原型](/zh/docs/run-review-evaluation/)；查看成本可参考 [Token BOM 指南](/zh/docs/token-bom/)。
+若下一步是团队调查队列，继续阅读[构建 AI 运行评审原型](https://1flowbase.taichuy.com/zh/docs/run-review-evaluation/)；查看成本可参考 [Token BOM 指南](https://1flowbase.taichuy.com/zh/docs/token-bom/)。

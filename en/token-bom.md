@@ -245,33 +245,15 @@ Use a Token BOM when:
 
 If you only need a static proxy, a normal router may be enough. If your endpoint is a workflow, you need the workflow trace.
 
-## Search terms this guide covers
+## Why does the estimate differ from the provider invoice?
 
-This guide is relevant if you are searching for:
+Match the application, request, model version and billing period first. Check which cache reads, writes and output tokens the source actually reported. Verify the pricing unit and effective date. Leave unavailable fields unknown.
 
-```text
-Claude Code token cost
-Claude Code token usage
-Claude Code cost tracking
-AI agent cost tracing
-hidden token spend
-workflow token breakdown
-LLM routing cost attribution
-agent trace token usage
-cache-hit token cost
-tool callback token cost
-```
+Group retries and tool round trips by run ID. Sum the individual calls once, excluding any parent total already included. Local estimates use the available usage and rates. Provider discounts, subscriptions and settlement rules can change the final bill.
 
-## Try it with 1flowbase
+## Continue the cost review
 
-1flowbase is an open-source AI gateway for local agent clients. It lets you publish workflow-backed virtual model endpoints and inspect model calls, node inputs and outputs, tool callbacks, tokens, latency, failures, and cost.
-
-Repository: [https://github.com/taichuy/1flowbase](https://github.com/taichuy/1flowbase)
-
-Related guides:
-
-- [Smart LLM Routing for AI Agents](/docs/smart-routing/)
-- [Make GLM-5.2 See Images in Claude Code with 1flowbase](/docs/glm-vision/)
-- [Fusion-Style Workflows](/docs/fusion-workflow/)
-
-If this helped you reason about agent cost or routing, star the repository and try publishing one workflow as a virtual model endpoint.
+- [Import local sessions to check reported usage](https://1flowbase.taichuy.com/docs/agent-logs-local/)
+- [Check whether routing pays off](https://1flowbase.taichuy.com/docs/smart-routing/)
+- [Inspect the branches of a parallel workflow](https://1flowbase.taichuy.com/docs/fusion-workflow/)
+- [Review vision tool calls in Claude Code](https://1flowbase.taichuy.com/docs/glm-vision/)

@@ -10,9 +10,9 @@ The host owns source adapters, conversation/task/event facts, standard OTLP, and
 3. In the Instance drawer, enter a name, the Langfuse deployment base URL and the destination project's **Public key** and **Secret key**. Cloud and self-hosted deployments, including URL path prefixes, are supported. Do not enter a trace page, OTLP endpoint, or a URL containing credentials.
 4. Click **Save**, then **Reload**, verify the row’s name, URL and credential status, then use its **Test connection** action against the real project API. Each row also offers Edit, Delete, Export and Import. Names and URLs may repeat; a stable `instance_id` identifies the connection and its keys.
 
-![Shared instance table](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-00-instances-table-en.png)
+![Shared instance table](../assets/docs/langfuse-plugin/desktop-00-instances-table-en.png)
 
-![Instance drawer following the host’s Chinese setting](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-00-instance-drawer-zh.png)
+![Instance drawer following the host’s Chinese setting](../assets/docs/langfuse-plugin/desktop-00-instance-drawer-zh.png)
 
 The URL is stored in plugin-owned configuration; the host credential service stores both keys. Reading configuration returns the URL and credential presence, without returning keys. The edit drawer opens with blank key fields: leave both blank to retain only this instance’s pair, or provide both to replace it. Renaming retains its identity and keys; deleting removes only this instance and its keys. A legacy connection appears as `default`. Your 1flowbase server must be able to reach Langfuse. Host Network Center manages egress for the managed-plugin consumer.
 
@@ -23,11 +23,11 @@ The URL is stored in plugin-owned configuration; the host credential service sto
 3. Click **Export complete records**. The plugin traverses every selected page and sends each record's complete facts.
 4. Review `exported_records`, `exported_spans`, and `trace_ids`. In the same Langfuse project, locate those trace IDs and inspect inputs, outputs, spans, and metadata.
 
-![Export collected Agent Logs history](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-02-export-agent_logs.png)
+![Export collected Agent Logs history](../assets/docs/langfuse-plugin/desktop-02-export-agent_logs.png)
 
-![Export native Agent Flow chat history](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-02-export-agent_flow.png)
+![Export native Agent Flow chat history](../assets/docs/langfuse-plugin/desktop-02-export-agent_flow.png)
 
-![Actual traces in Langfuse](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-03-langfuse-traces.png)
+![Actual traces in Langfuse](../assets/docs/langfuse-plugin/desktop-03-langfuse-traces.png)
 
 Records, conversations, traces, and events/spans are different units. A source conversation can contain several tasks. Native exports read full archives, canonical messages, and actual associated calls, rather than substituting UI summaries. Missing timestamps or text do not imply success or task completion.
 
@@ -38,11 +38,11 @@ Records, conversations, traces, and events/spans are different units. A source c
 3. Click **Import complete traces**. Every observation page of a selected trace is read before that trace is converted and imported. Date selection uses the Trace start time with an inclusive lower bound and an exclusive upper bound, then imports the complete selected Trace. Langfuse v4 `events_only` deployments use the supported observations v2 API.
 4. Review `accepted_events`, `duplicate_events`, and `record_ids`. Open the destination logs to inspect conversations and original trajectories. Unchanged repeated source facts are deduplicated; conflicting content under the same identity is rejected.
 
-![Select a destination and review the import receipt](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-04-import-receipt.png)
+![Select a destination and review the import receipt](../assets/docs/langfuse-plugin/desktop-04-import-receipt.png)
 
-![Import complete Traces by date](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-04-date-import-receipt.png)
+![Import complete Traces by date](../assets/docs/langfuse-plugin/desktop-04-date-import-receipt.png)
 
-![Imported conversation in the destination application](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-05-imported-logs.png)
+![Imported conversation in the destination application](../assets/docs/langfuse-plugin/desktop-05-imported-logs.png)
 
 The host rechecks the actual caller's application access, workspace, operation authorization, and reception state. System-scoped plugin activation does not give a user access to other workspaces. Application API keys authorize ingestion; plugin settings use a signed-in session, CSRF, and independent operation permissions.
 
@@ -101,15 +101,15 @@ The former built-in `/logs/langfuse/export` and `/logs/langfuse/import` endpoint
 <details>
 <summary>Mobile browser evidence</summary>
 
-![Shared instance table on mobile](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-00-instances-table-en.png)
+![Shared instance table on mobile](../assets/docs/langfuse-plugin/mobile-00-instances-table-en.png)
 
-![Chinese instance drawer on mobile](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-00-instance-drawer-zh.png)
+![Chinese instance drawer on mobile](../assets/docs/langfuse-plugin/mobile-00-instance-drawer-zh.png)
 
-![Native history export on mobile](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-02-export-agent_flow.png)
+![Native history export on mobile](../assets/docs/langfuse-plugin/mobile-02-export-agent_flow.png)
 
-![Import receipt on mobile](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-04-import-receipt.png)
+![Import receipt on mobile](../assets/docs/langfuse-plugin/mobile-04-import-receipt.png)
 
-![Imported conversation on mobile](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-05-imported-logs.png)
+![Imported conversation on mobile](../assets/docs/langfuse-plugin/mobile-05-imported-logs.png)
 
 </details>
 

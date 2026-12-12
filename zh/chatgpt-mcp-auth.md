@@ -24,7 +24,7 @@ API Key 不填在 ChatGPT 的客户端 ID 或客户端密钥里，也不放进�
 - 显示 **OAuth 配置已启用**：复制服务器 URL。
 - 显示 **此部署尚未启用 ChatGPT 授权**：通常是旧版服务，先更新 API 与前端，见文末。
 
-![第一步：在 1flowbase 的 ChatGPT 连接配置中复制服务器 URL](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/connect-chatgpt.png?v=origin-20261006)
+![第一步：在 1flowbase 的 ChatGPT 连接配置中复制服务器 URL](../assets/docs/chatgpt-mcp/connect-chatgpt.png)
 
 上图来自本次静态构建的浏览器验证，服务器 URL 已遮盖；其他历史截图的个人域名已打码。下文使用官网地址 `https://1flowbase.taichuy.com/` 举例；实际连接请替换为自己部署的公开 HTTPS 地址，示例不表示官网提供该 MCP 实例。
 
@@ -47,7 +47,7 @@ https://1flowbase.taichuy.com/api/mcp/1flowbase?origin=https%3A%2F%2F1flowbase.t
 | 连接 | 选择服务器 URL，粘贴第一步复制的完整地址 |
 | 身份验证 | 选择 **OAuth** |
 
-![第二步：ChatGPT 自定义 MCP 服务器的 OAuth 设置](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/chatgpt-create.png?v=origin-20261006)
+![第二步：ChatGPT 自定义 MCP 服务器的 OAuth 设置](../assets/docs/chatgpt-mcp/chatgpt-create.png)
 
 展开 **高级 OAuth 设置**，核对下面这些项：
 
@@ -72,7 +72,7 @@ https://1flowbase.taichuy.com/api/mcp/1flowbase?origin=https%3A%2F%2F1flowbase.t
 2. 在 **API Key** 输入框填写自己的 1flowbase 用户 API Key。
 3. 点击 **验证 API Key / Verify API key**。
 
-![第三步：填写 API Key，点击验证 API Key](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/authorize-key.png?v=origin-20261006)
+![第三步：填写 API Key，点击验证 API Key](../assets/docs/chatgpt-mcp/authorize-key.png)
 
 无需输入管理后台账号密码，也无需在「MCP 客户端配置」弹窗保存 Key。
 
@@ -88,7 +88,7 @@ https://1flowbase.taichuy.com/api/mcp/1flowbase?origin=https%3A%2F%2F1flowbase.t
 | MCP 实例 / MCP instance | 你要连接的实例 |
 | 授权工作区 / Authorized workspace | 该 Key 对应的工作区 |
 
-![第四步：核对工作区和 MCP 实例，点击同意授权并返回](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/authorize-consent.png?v=origin-20261006)
+![第四步：核对工作区和 MCP 实例，点击同意授权并返回](../assets/docs/chatgpt-mcp/authorize-consent.png)
 
 确认无误后，点击 **同意授权并返回 / Authorize and return**。
 

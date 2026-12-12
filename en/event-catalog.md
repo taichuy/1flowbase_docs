@@ -17,8 +17,6 @@ Catalog availability indicates **selectable event definitions**—it does not me
 | API invocations & Agent Logs hooks | [Interface Calls & Agent Logs](#interface-calls-and-agent-logs) |
 | Runtime stream channels | [Runtime Event Streams](#runtime-event-streams) |
 
-<a id="application-runs"></a>
-
 ## Application Runs
 
 | Event ID | When It Fires | Typical Usage |
@@ -27,8 +25,6 @@ Catalog availability indicates **selectable event definitions**—it does not me
 | `host.application.run.ended.v1` | After an application run enters a terminal state and commits | Summarize runs or trigger post-run notifications |
 
 Key fields: `workspace_id`, `application_id`, `flow_run_id`, `run_mode`, `status` (`succeeded` / `incomplete` / `failed` / `cancelled`), and `occurred_at`.
-
-<a id="communication-events"></a>
 
 ## Communication Events
 
@@ -39,13 +35,9 @@ Key fields: `workspace_id`, `application_id`, `flow_run_id`, `run_mode`, `status
 
 Note that `.accepted`, `.failed`, and `.unknown` in the UI catalog are filtered views over `system.communication.send_result.result_kind`, not three separate dispatches.
 
-<a id="credit-notifications"></a>
-
 ## Credit Notifications
 
 `credit.integration_notification` emits filtered sub-types via `payload.event_type`: `CreditReserved`, `CreditSettled`, `CreditReleased`, `CreditGranted`, `CreditCharged`, `CreditRefunded`, `CreditAdjusted`, `CreditChargeSettingChanged`, and `CreditCommandRejected`.
-
-<a id="model-definitions"></a>
 
 ## Model Definitions
 
@@ -68,8 +60,6 @@ Full interface catalog identifiers include:
 - **Agent Logs & OTLP**: `application.logs.events.ingest`, `application.logs.otlp.traces.ingest`, `applications.logs.otlp.import`
 - **Applications & Runtime Runs**: `application.native.runs.{create-async,execute-blocking,execute-stream}`, `applications.{create,update,delete,get,list}`, `applications.runtime.debug-runs.{create,stream.create,stream.subscribe}`, `applications.runtime.nodes.debug-runs.create`, `applications.runtime.callback-tasks.complete`, `applications.runtime.runs.{cancel,resume}`
 - **Communications & Notifications**: `communications.binding.{get,update}`, `communications.management.{conversations.messages.list,messages.get,messages.list}`, `communications.messages.{list,retry}`, `notifications.instances.send`
-
-<a id="runtime-event-streams"></a>
 
 ## Runtime Event Streams
 

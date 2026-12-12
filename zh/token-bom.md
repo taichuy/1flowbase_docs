@@ -245,35 +245,15 @@ Token BOM 可见之后，你可以做更好的 routing 和 workflow 决策：
 
 如果你只需要静态 proxy，普通 router 可能够用。只要 endpoint 背后是 workflow，就应该有 workflow trace。
 
-## 这篇教程覆盖的搜索词
+## 为什么 Token 明细和供应商账单不一致？
 
-如果你在搜索下面这些问题，这篇教程就是对应场景：
+先把应用、请求、模型版本和时间范围对齐。检查来源是否上报了缓存读取、缓存写入和输出用量，再核对价格单位与生效日期。模型没有返回的字段应保留为未知。
 
-```text
-Claude Code token cost
-Claude Code token usage
-Claude Code cost tracking
-Claude Code 成本追踪
-Claude Code token 用量
-AI agent cost tracing
-hidden token spend
-workflow token breakdown
-LLM routing cost attribution
-agent trace token usage
-cache-hit token cost
-tool callback token cost
-```
+同一个任务可能包含重试或多次工具往返。先按运行编号列出子调用，避免同时累加汇总行与明细行。平台显示的是按已知用量和价格计算的估算值，折扣、套餐和结算以供应商账单为准。
 
-## 用 1flowbase 试试
+## 继续检查成本
 
-1flowbase 是面向本地 AI agent clients 的开源 AI gateway。它可以把 workflow 发布成 virtual model endpoint，并观察 model calls、node inputs/outputs、tool callbacks、tokens、latency、failures 和 cost。
-
-Repository: [https://github.com/taichuy/1flowbase](https://github.com/taichuy/1flowbase)
-
-相关教程：
-
-- [智能路由：一个模型接口，自动切换到合适的大模型](/zh/docs/smart-routing/)
-- [让 GLM-5.2 在 Claude Code 里看图：用 1flowbase 给文本模型挂载多模态工具](/zh/docs/glm-vision/)
-- [Fusion 风格工作流：把多模型评审团发布成一个可观测的虚拟模型](/zh/docs/fusion-workflow/)
-
-如果这篇帮你看清 agent 成本或 routing 问题，欢迎 star 这个仓库，然后试着把一个 workflow 发布成 virtual model endpoint。
+- [导入本地会话，检查来源提供的用量](https://1flowbase.taichuy.com/zh/docs/agent-logs-local/)
+- [验证智能路由是否值得使用](https://1flowbase.taichuy.com/zh/docs/smart-routing/)
+- [查看并行工作流每个分支的用量](https://1flowbase.taichuy.com/zh/docs/fusion-workflow/)
+- [检查 Claude Code 的看图工具调用](https://1flowbase.taichuy.com/zh/docs/glm-vision/)

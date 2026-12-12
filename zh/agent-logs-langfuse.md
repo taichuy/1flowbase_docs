@@ -10,9 +10,9 @@ Langfuse 通过公开官方运行时插件提供，源码在 [@taichuy/langfuse]
 3. 在实例抽屉填写名称、Langfuse 部署根地址，以及目标项目的 **Public key**、**Secret key**。地址可以是 Langfuse Cloud 或自托管地址，支持路径前缀；不要填写 Trace 页面、OTLP endpoint 或包含密钥的 URL。
 4. 点击 **保存**、**重新加载**，核对该行名称、地址和凭据状态，再用该行的 **测试连接** 访问实际项目 API。行内还提供编辑、删除、导出和导入。名称和地址可以重复，稳定 `instance_id` 区分连接及凭据。
 
-![共享实例表格](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-00-instances-table-en.png)
+![共享实例表格](../assets/docs/langfuse-plugin/desktop-00-instances-table-en.png)
 
-![跟随宿主中文设置的实例抽屉](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-00-instance-drawer-zh.png)
+![跟随宿主中文设置的实例抽屉](../assets/docs/langfuse-plugin/desktop-00-instance-drawer-zh.png)
 
 地址保存在插件自有配置中，密钥由宿主凭据服务管理。读取配置只返回地址与凭据是否已配置，不返回密钥。编辑时密钥框为空；两个都留空只保留此实例的现有凭据，替换时成对提供。重命名保留身份与凭据，删除只移除此实例及其凭据。旧连接以 `default` 实例显示。1flowbase 服务端需要能够访问 Langfuse，出站路由由宿主网络中心的受管插件消费者管理。
 
@@ -23,11 +23,11 @@ Langfuse 通过公开官方运行时插件提供，源码在 [@taichuy/langfuse]
 3. 点击 **导出完整记录**。插件遍历全部选择页，逐条读取完整事实并发送到 Langfuse。
 4. 核对实际回执 `exported_records`、`exported_spans`、`trace_ids`，到同一 Langfuse 项目按 Trace ID 检查输入、输出、Span 及 metadata。
 
-![导出 Agent Logs 采集日志](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-02-export-agent_logs.png)
+![导出 Agent Logs 采集日志](../assets/docs/langfuse-plugin/desktop-02-export-agent_logs.png)
 
-![导出 Agent Flow 原生聊天日志](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-02-export-agent_flow.png)
+![导出 Agent Flow 原生聊天日志](../assets/docs/langfuse-plugin/desktop-02-export-agent_flow.png)
 
-![Langfuse 中的实际 Trace](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-03-langfuse-traces.png)
+![Langfuse 中的实际 Trace](../assets/docs/langfuse-plugin/desktop-03-langfuse-traces.png)
 
 记录数、会话数、Trace 数和事件/Span 数不是同一单位。同一个来源会话可以包含多个任务。原生导出读取完整归档、规范消息及实际关联调用，不用页面摘要代替正文；不根据文本或缺失时间猜测成功与任务结束。
 
@@ -38,11 +38,11 @@ Langfuse 通过公开官方运行时插件提供，源码在 [@taichuy/langfuse]
 3. 点击 **导入完整 Trace**。每个 Trace 的 observation 分页完整读取后再转换、导入。日期选择按 Trace 开始时间，采用下界包含、上界不包含的范围；选中后导入整条 Trace。Langfuse v4 `events_only` 部署使用受支持的 observations v2 接口。
 4. 查看 `accepted_events`、`duplicate_events`、`record_ids`，进入目标应用日志检查对话和原始轨迹。重复导入相同来源事实会去重；相同身份、不同内容会报冲突。
 
-![指定应用导入并查看实际回执](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-04-import-receipt.png)
+![指定应用导入并查看实际回执](../assets/docs/langfuse-plugin/desktop-04-import-receipt.png)
 
-![按日期导入完整 Trace](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-04-date-import-receipt.png)
+![按日期导入完整 Trace](../assets/docs/langfuse-plugin/desktop-04-date-import-receipt.png)
 
-![目标应用中的导入对话](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/desktop-05-imported-logs.png)
+![目标应用中的导入对话](../assets/docs/langfuse-plugin/desktop-05-imported-logs.png)
 
 宿主每次按真实调用者重新验证应用权限、工作区、操作授权和接收状态。插件在系统作用域激活不代表用户能读取其他工作区。应用 API Key 用于采集上报；插件设置使用登录 session、CSRF 和独立操作授权。
 
@@ -101,15 +101,15 @@ MCP 协议入口为 `/api/mcp/{instance_id}`，复用宿主受管服务投影，
 <details>
 <summary>移动端实测</summary>
 
-![移动端共享实例表格](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-00-instances-table-en.png)
+![移动端共享实例表格](../assets/docs/langfuse-plugin/mobile-00-instances-table-en.png)
 
-![移动端中文实例抽屉](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-00-instance-drawer-zh.png)
+![移动端中文实例抽屉](../assets/docs/langfuse-plugin/mobile-00-instance-drawer-zh.png)
 
-![移动端原生日志导出](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-02-export-agent_flow.png)
+![移动端原生日志导出](../assets/docs/langfuse-plugin/mobile-02-export-agent_flow.png)
 
-![移动端导入回执](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-04-import-receipt.png)
+![移动端导入回执](../assets/docs/langfuse-plugin/mobile-04-import-receipt.png)
 
-![移动端导入对话](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/langfuse-plugin/mobile-05-imported-logs.png)
+![移动端导入对话](../assets/docs/langfuse-plugin/mobile-05-imported-logs.png)
 
 </details>
 

@@ -25,13 +25,13 @@ Login requests only the minimal `user:email` scope (no `repo` scope). Store the 
 
 Open **Settings → Extensions**, install **GitHub**, and enable it. Installing makes the package available; enabling grants the authentication contribution its scoped HTTP egress and execution plan.
 
-![GitHub login plugin in Extension Center](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/01-extension-center.png)
+![GitHub login plugin in Extension Center](../assets/docs/github-login/01-extension-center.png)
 
 ## 2. Create a GitHub Login Entry in Auth Center
 
 Open **Settings → Auth Center** (`/settings/auth-center`), create a new entry, select **GitHub**, and fill in:
 
-![Choose GitHub auth template](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/02-create-entry.png)
+![Choose GitHub auth template](../assets/docs/github-login/02-create-entry.png)
 
 | Field | Value |
 | --- | --- |
@@ -41,7 +41,7 @@ Open **Settings → Auth Center** (`/settings/auth-center`), create a new entry,
 | Allow New User Sign-ups | When enabled, eligible new GitHub identities register as regular members (disabled by default) |
 | Minimum GitHub Account Age (Years) | Non-negative integer (`0` = no limit), checked on first registration in UTC calendar years |
 
-![GitHub auth configuration form](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/03-configuration.png)
+![GitHub auth configuration form](../assets/docs/github-login/03-configuration.png)
 
 ## 3. Link, Unlink & Recovery in Account Security
 
@@ -50,15 +50,15 @@ Users manage linked external logins under **Account → Security** (`/me/securit
 - **GitHub Tab**: Existing users can explicitly link their GitHub identity via OAuth. Email matches never auto-merge accounts—explicit linking while signed in is required.
 - **Unlinking Protection**: Unlinking is only allowed when the account has at least one other usable login method (such as a local password). Historical bindings record an immutable numeric GitHub User ID so username or email changes never break ownership.
 
-![Account security password tab](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/06-password-tab.png)
+![Account security password tab](../assets/docs/github-login/06-password-tab.png)
 
-![Account security GitHub linking tab](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/04-link-account.png)
+![Account security GitHub linking tab](../assets/docs/github-login/04-link-account.png)
 
 ## 4. Sign In Flow & Registration Rules
 
 Once enabled, **GitHub** appears on the 1flowbase sign-in screen and redirects straight to GitHub OAuth authorization.
 
-![GitHub login option on sign-in page](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/github-login/05-sign-in.png)
+![GitHub login option on sign-in page](../assets/docs/github-login/05-sign-in.png)
 
 | Scenario | Behavior |
 | --- | --- |

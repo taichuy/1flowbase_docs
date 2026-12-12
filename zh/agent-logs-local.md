@@ -1,10 +1,30 @@
-# 多端编程 Agent 会话采集
+# Claude Code 和 Codex 历史记录在哪里？如何备份到 PostgreSQL
 
-适用于 **1flowbase v0.5.6** 的 Agent Logs 功能。采集 CLI 独立发布，本文以平台目录实际提供的安装命令和对应版本文档为准。
+Claude Code 默认把项目会话存放在 `~/.claude/projects/`，Codex 的本地会话位于 `~/.codex/sessions/`，归档会话还要查 `~/.codex/archived_sessions/`。先看文件是否仍在。只想找回一段对话时，可以直接在本机检查这些目录，无需部署服务。
 
-本文配图来自本机 `3100` 的实际页面（2026-10-13）。日志查看示例使用合成测试记录；安装截图未填写 API Key。界面和版本以你的部署为准。
+## 先找到原始会话
 
-你可以继续使用现有的 Codex、Claude Code 模型配置，在运行它们的电脑上安装采集器，将会话、用户输入、回答、工具调用和来源提供的 Token 同步到 1flowbase。日志采集不要求把模型请求切换到 1flowbase 网关。
+| 客户端 | macOS 和 Linux | Windows（在资源管理器地址栏输入） |
+| --- | --- | --- |
+| Claude Code | `~/.claude/projects/` | `%USERPROFILE%\.claude\projects\` |
+| Codex | `~/.codex/sessions/` | `%USERPROFILE%\.codex\sessions\` |
+| Codex 已归档 | `~/.codex/archived_sessions/` | `%USERPROFILE%\.codex\archived_sessions\` |
+
+使用自定义目录时，以 `CLAUDE_CONFIG_DIR` 或 `CODEX_HOME` 为根目录。若客户端在 WSL、容器或远程开发机中运行，就去对应环境的用户目录找。可以按修改时间检查项目子目录下的 `.jsonl` 文件，在本地用项目编号查找，不要直接修改源文件或把整份日志发给别人。
+
+Claude Code 的 `cleanupPeriodDays` 默认是 30 天，可以在[官方设置说明](https://code.claude.com/docs/en/settings)核对当前版本。**采集器无法恢复已经删除的文件。** 如需长期保留，先备份原始文件，再配置归档。Codex 的本地路径和当前配置见[官方配置参考](https://developers.openai.com/codex/config-reference/)。
+
+## 现有配置能保留吗
+
+可以。1flowbase 的本地采集器独立于模型网关工作，用客户端的 Hook 同步会话、用户输入、回答、工具调用和来源提供的用量。模型供应商、Key 和请求地址可以保持原样。
+
+- **还没部署**时，先看[原生包与 Docker 安装步骤](https://1flowbase.taichuy.com/zh/docs/docker-aliyun-deploy/)。原生包自带 PostgreSQL，默认地址为 `http://127.0.0.1:7800`。
+- **只同步新会话**时，按下面的步骤安装采集器，在一个新项目里发起测试。已在使用的会话首次触发时可能补传之前的内容。
+- **补齐旧记录**时，先核对采集范围，再运行 `import`。`flush` 只处理待上传的内容。
+
+> 会话可能包含源代码、客户资料、文件路径和工具结果。先确认上传范围、访问权限与保留期限。网关的外发脱敏规则不会自动处理独立采集器上传的原始日志。
+
+本文截图来自 v0.5.6 的测试部署，使用合成日志。请以当前实例的采集 CLI 目录和版本说明为准。
 
 ```text
 本地 Codex / Claude Code
@@ -31,7 +51,7 @@
 3. 打开该应用，确认「日志接收」为「接收中」。新建日志应用默认启用接收，无需编排或发布工作流。
 4. 打开应用的「采集 CLI」页面。
 
-![新建应用：类型选择 Agent Logs，填写日志应用名称](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/01-create.png)
+![新建应用：类型选择 Agent Logs，填写日志应用名称](../assets/docs/agent-logs/01-create.png)
 
 *图 1：选择 Agent Logs 类型后，只需填写应用信息，无需编排工作流。*
 
@@ -47,15 +67,15 @@
 4. 选择 **Shell（Linux / macOS）** 或 **PowerShell（Windows）**，点击「复制命令」。
 5. 在**运行 Agent 的电脑**上，用运行 Agent 的用户执行复制的完整命令，按终端提示完成安装。
 
-![采集 CLI 目录：Claude Code 安装到平台，Codex 下载采集 CLI](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/02-catalog.png)
+![采集 CLI 目录：Claude Code 安装到平台，Codex 下载采集 CLI](../assets/docs/agent-logs/02-catalog.png)
 
 *图 2：Claude Code 尚未安装到平台；Codex 已留存采集包，显示「下载采集 CLI」与「更新平台采集包」。先完成平台安装，再进入客户端安装详情。*
 
-![Codex 安装详情：准备 API Key，复制 macOS 或 Linux Shell 命令](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/03-codex-shell.png)
+![Codex 安装详情：准备 API Key，复制 macOS 或 Linux Shell 命令](../assets/docs/agent-logs/03-codex-shell.png)
 
 *图 3：macOS / Linux 安装入口。可以填写 Key，也可以留空，让安装器在终端提示输入。*
 
-![Codex 安装详情：切换 Windows PowerShell 并复制安装命令](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/04-codex-windows.png)
+![Codex 安装详情：切换 Windows PowerShell 并复制安装命令](../assets/docs/agent-logs/04-codex-windows.png)
 
 *图 4：Windows 用户切换到 PowerShell，再点击「复制命令」。*
 
@@ -142,21 +162,32 @@ $collectorDir = Join-Path $env:LOCALAPPDATA '1flowbase\collectors\claude-code\YO
 - **客户端轨迹**：查看上下文、工具调用和结果、推理、原始事件及子 Agent。长轨迹按视口加载。
 - **费用**：按模型 ID 匹配价格规则得到估算，不扣余额；来源缺少用量时不会补造。调整价格不自动重写历史费用。
 
-![日志页面：按标题筛选 Codex 合成测试记录](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/05-logs.png)
+![日志页面：按标题筛选 Codex 合成测试记录](../assets/docs/agent-logs/05-logs.png)
 
 *图 5：使用标题搜索定位一轮记录，核对来源、模型、推理强度和状态。本例是 `codex-041-turn-7` 合成测试记录，未提供用量，界面显示 `-`，不会编造 Token。*
 
 点击表格右侧的「查看运行详情」（窄屏表格可能需要横向滚动），打开对话窗口：
 
-![运行详情：查看合成测试记录的用户输入与回答](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/06-conversation.png)
+![运行详情：查看合成测试记录的用户输入与回答](../assets/docs/agent-logs/06-conversation.png)
 
 *图 6：运行详情中的对话示例。`HUMAN_*` / `CLASSIFICATION_OK_*` 是测试文本。每条回答下方的轨迹图标可打开「总轨迹」，查看上下文、工具与来源事件。*
 
-![总轨迹：按时间和分类查看 Codex 合成测试会话的来源事件](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/agent-logs/07-trajectory.png)
+![总轨迹：按时间和分类查看 Codex 合成测试会话的来源事件](../assets/docs/agent-logs/07-trajectory.png)
 
 *图 7：总轨迹窗口提供时间分布、事件分类、主 / 子 Agent 筛选和会话检索；这里展示的内容全部来自合成测试会话。*
 
 日志接收可以在应用管理或 API 页面停用。停用后已有日志与 Key 保留，新的上传被拒绝；重新启用后，下次 Hook 或手动 `flush` 补传。
+
+## 用模拟工单核对两条会话
+
+可以先看 [EXP-042 模拟记录](https://raw.githubusercontent.com/taichuy/1flowbase_docs/main/assets/examples/export-decision.json)。其中的 JSON 展示两条来源和一项已核对的决定，仅供对照。要测试采集，请用下面的步骤创建本地会话。
+
+1. 在 Claude Code 新建会话，问「EXP-042，超过 50,000 行的导出怎么处理？」等待回答结束。
+2. 在 Codex 新建会话，问「EXP-042，导出的临界值应该测哪两个行数？」等待回答结束。
+3. 打开「日志」，按应用、时间和来源查找。若自动生成的标题没有包含工单号，打开对话核对原始输入。预期能找到两个客户端各自的一轮记录，具体回答会随模型变化。
+4. 记下两条来源记录的编号，请负责人核对后再写入知识库。仅完成这两次提问，尚未实际执行回归测试。
+
+接着可以看[如何整理成项目台账](https://1flowbase.taichuy.com/zh/blog/from-agent-conversations-to-project-tracker/)和[如何把决策写进 Wiki](https://1flowbase.taichuy.com/zh/templates/cross-agent-memory-wiki/)。需要统一模型入口时再配置[网关模板](https://1flowbase.taichuy.com/zh/templates/ai-gateway-form-router/)。
 
 ## 8. 常见问题
 

@@ -1,18 +1,42 @@
-# 安装与部署上线（原生单文件 & Docker）
+# 在 Windows、macOS 和 Linux 上安装 1flowbase，或用 Docker 部署
 
-1flowbase 提供**跨平台 Rust 预编译原生可执行程序**（Windows / macOS / Linux，免配置 Node/Python 环境、免本地源码编译）和 **Docker 一键容器化部署**（内置 PostgreSQL 18）两种部署方式，可根据使用场景任选其一。
+个人电脑可以直接解压原生包。它包含 Rust 服务、管理后台和 PostgreSQL 18，无需预装数据库、Docker 或 Node.js。已有容器环境的团队可以选 Docker Compose。
 
-## 方式一：下载跨平台预编译原生单文件直接运行
+| 部署方式 | 默认管理后台 | 启动方式 |
+| --- | --- | --- |
+| 原生便携包 | `http://127.0.0.1:7800` | Windows 双击 `1flowbase.exe`，macOS 或 Linux 运行 `./start.sh` |
+| Docker Compose | `http://localhost:3100` | 在配置目录运行 `docker compose up -d` |
 
-适合个人本机体验、本地 AI 网关与桌面/服务器轻量运行：
+## 选择原生安装包
 
-1. 前往 [GitHub Releases](https://github.com/taichuy/1flowbase/releases/latest) 下载对应系统的预编译二进制压缩包（`Windows x64` / `macOS arm64 & x64` / `Linux amd64 & arm64`）。
-2. 解压后准备一个可用的 PostgreSQL（16/17/18）连接串并在环境变量或 `.env` 中配置 `DATABASE_URL` 等基础参数。
-3. 直接运行二进制文件即可同时启动后端 API 与内置控制台静态前端资源。
+从[最新发行版](https://github.com/taichuy/1flowbase/releases/latest)下载与你的系统和处理器匹配的包。macOS 可在「关于本机」查看芯片，Linux 使用 `uname -m` 检查架构。
 
-## 方式二：Docker & 阿里云镜像一键私有化部署
+| 系统与处理器 | 下载文件 |
+| --- | --- |
+| Windows x64 | [`1flowbase-windows-x64.zip`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-windows-x64.zip) |
+| macOS Apple Silicon (arm64) | [`1flowbase-macos-arm64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-macos-arm64.tar.gz) |
+| macOS Intel (x64) | [`1flowbase-macos-x64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-macos-x64.tar.gz) |
+| Linux x86_64 | [`1flowbase-linux-x64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-linux-x64.tar.gz) |
+| Linux arm64 | [`1flowbase-linux-arm64.tar.gz`](https://github.com/taichuy/1flowbase/releases/latest/download/1flowbase-linux-arm64.tar.gz) |
 
-将本页的配置保存为一个 `compose.yaml`，运行 `docker compose up -d`，即可启动前端、后端和 PostgreSQL。三个服务的镜像均从阿里云广州仓库拉取，不需要克隆源码或在服务器上编译。
+### 首次启动
+
+1. 解压整个归档到本地可写目录。保留 `api/`、`web/`、`postgres/` 和隐藏的 `.env` 文件。不要只移动可执行文件。
+2. 用文本编辑器打开程序旁的 `.env`。首次启动前把 `BOOTSTRAP_ROOT_PASSWORD` 改为自己的强密码，默认账号为 `root`。账号已创建后，修改引导变量不会重置密码。
+3. 在 Windows 双击 `1flowbase.exe`，或在 macOS 和 Linux 安装目录以普通用户执行 `./start.sh`。保留终端窗口，浏览器会自动打开 `http://127.0.0.1:7800`。
+4. 登录后可以[归档已有的 Claude Code 和 Codex 会话](https://1flowbase.taichuy.com/zh/docs/agent-logs-local/)，或[发布第一个网关模型](https://1flowbase.taichuy.com/zh/templates/ai-gateway-form-router/)。
+
+原生包打不开时，先检查终端报错和目录写权限。默认的 `7800` 是服务端口，`35432` 是随包 PostgreSQL 的本机端口。端口冲突时先核对占用情况。若调整 `API_SERVER_ADDR`，也要更新 `API_ALLOWED_ORIGINS`。查看[原生便携版配置说明](https://github.com/taichuy/1flowbase/blob/main/docker/native/README_CN.md)。
+
+### 停止、备份和升级
+
+在终端按 Ctrl+C，并等待数据库正常停止。将原始 `.env`、`data/` 及自定义存储目录一起备份到安全位置。首次启动生成的数据库密码和加密密钥会写回 `.env`，丢失后可能无法访问旧数据。
+
+在当前安装目录运行 `upgrade.cmd`（Windows）或 `./upgrade.sh`（macOS 和 Linux）。升级器保留用户配置和数据，但不自动备份或回滚。跨 PostgreSQL 大版本需单独迁移。
+
+## 使用 Docker Compose 和阿里云镜像部署
+
+将本页的配置保存为 `compose.yaml`，设置下文的管理员密码后运行 `docker compose up -d`，即可启动前端、后端和 PostgreSQL。三个服务的镜像均从阿里云广州仓库拉取，不需要克隆源码或在服务器上编译。
 
 适用于全新部署，支持 Linux `amd64`、`arm64` 容器。需要 Docker 和 Docker Compose v2；Docker Desktop 也可以使用。已有部署应先备份并核对 PostgreSQL 主版本，不能把其他主版本的数据目录直接用于本配置。
 
@@ -30,7 +54,9 @@
 
 ## 保存单文件配置
 
-创建一个空目录，把下面的完整配置保存为 `compose.yaml`。也可以下载 [原始配置文件](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/deployment/compose.aliyun.yaml)，下载后改名为 `compose.yaml`。
+创建一个空目录，把下面的完整配置保存为 `compose.yaml`。这个本机测试示例将管理后台端口绑定到宿主机的回环地址。[主仓原始配置](https://raw.githubusercontent.com/taichuy/1flowbase/main/docker/deployment/compose.aliyun.yaml)的端口绑定方式不同。如使用原文件，请在启动服务前改成下方的回环地址映射，并设置独立密码。
+
+> 在 `compose.yaml` 旁创建 `.env`，将 `BOOTSTRAP_ROOT_PASSWORD` 设为自己的强密码。下方示例在[主仓配置](https://github.com/taichuy/1flowbase/blob/main/docker/deployment/compose.aliyun.yaml)基础上要求显式设置密码。请勿把配置或密钥提交到代码仓库。
 
 ```yaml
 name: 1flowbase
@@ -51,6 +77,7 @@ services:
       API_COOKIE_SECURE: ${API_COOKIE_SECURE:-false}
       API_DATABASE_POOL_MAX_CONNECTIONS: '5'
       API_ENV: production
+      API_LOCAL_TERMINAL_DISABLED: ${API_LOCAL_TERMINAL_DISABLED:-true}
       API_HOST_EXTENSION_DROPIN_ROOT: /app/api/plugins/host-extension/dropins
       API_OFFICIAL_EXTENSION_ARTIFACT_DOWNLOAD_TIMEOUT_SECONDS: '300'
       API_OFFICIAL_EXTENSION_CATALOG_REQUEST_TIMEOUT_SECONDS: '8'
@@ -122,9 +149,10 @@ services:
     image: ${FLOWBASE_REGISTRY:-crpi-hwltzgye5cs5bk40.cn-guangzhou.personal.cr.aliyuncs.com}/${FLOWBASE_WEB_REPOSITORY:-taichuy/1flowbase-web}:${FLOWBASE_WEB_VERSION:-latest}
     pull_policy: always
     ports:
-    - ${WEB_PORT:-3100}:80
+    - "127.0.0.1:${WEB_PORT:-3100}:80"
     restart: unless-stopped
     volumes:
+    - ./web/nginx:/config/nginx
     - ./web/external-npm:/usr/share/nginx/html/external-npm:ro
   init:
     image: ${FLOWBASE_REGISTRY:-crpi-hwltzgye5cs5bk40.cn-guangzhou.personal.cr.aliyuncs.com}/${FLOWBASE_API_REPOSITORY:-taichuy/1flowbase-api-server}:${FLOWBASE_API_SERVER_VERSION:-latest}
@@ -142,7 +170,7 @@ services:
     restart: 'no'
     environment:
       BOOTSTRAP_ROOT_ACCOUNT: ${BOOTSTRAP_ROOT_ACCOUNT:-root}
-      BOOTSTRAP_ROOT_PASSWORD: ${BOOTSTRAP_ROOT_PASSWORD:-change-me-root-password}
+      BOOTSTRAP_ROOT_PASSWORD: ${BOOTSTRAP_ROOT_PASSWORD:?Set BOOTSTRAP_ROOT_PASSWORD in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       API_PROVIDER_SECRET_MASTER_KEY: ${API_PROVIDER_SECRET_MASTER_KEY:-}
 ```
@@ -157,7 +185,7 @@ docker compose up -d
 
 如果机器使用独立的 Compose v2 命令，使用 `docker-compose up -d`。
 
-打开 `http://localhost:3100`，远程服务器则访问 `http://服务器IP:3100`。初始账号为 `root`，默认初始密码为 `change-me-root-password`，登录后修改密码。首次启动前也可通过下文的 `.env` 设置自己的管理员密码。
+在本机打开 `http://localhost:3100`，使用 `root` 和首次启动前设置的密码登录。开放远程访问前先配置 HTTPS 和访问控制。
 
 检查状态和健康接口：
 
@@ -195,7 +223,7 @@ FLOWBASE_WEB_REPOSITORY=taichuy/1flowbase-web
 FLOWBASE_POSTGRES_REPOSITORY=taichuy/postgres
 ```
 
-如果浏览器入口使用 HTTPS，设置 `API_COOKIE_SECURE=true`；通过反向代理终止 HTTPS 时也一样。需要从其他来源访问 API 时，设置 `API_ALLOWED_ORIGINS`，例如实际访问站点的 `http://服务器IP:3100`。
+修改端口后，请让 `API_ALLOWED_ORIGINS` 包含实际访问来源，例如 `http://127.0.0.1:33100`。需要远程访问时，在宿主机上配置带访问控制的 HTTPS 反向代理，设置 `API_COOKIE_SECURE=true`，并填写实际使用的 HTTPS 来源，例如 `https://flow.example.com`。
 
 ## 升级与数据保留
 

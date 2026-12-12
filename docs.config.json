@@ -3,7 +3,12 @@
   "defaultSlug": "intro",
   "license": {
     "zh": "zh/license.md",
-    "en": "en/license.md"
+    "en": "en/license.md",
+    "description": {
+      "zh": "1flowbase 社区版采用 Apache-2.0，允许商用。了解许可证要求、社区品牌保留请求，以及尚未推出的多租户和白标计划。",
+      "en": "Review commercial use under Apache 2.0, the community branding request and the status of future multi-tenant and white-label plans."
+    },
+    "updatedAt": "2026-12-13"
   },
   "showcase": {
     "zh": "showcase/zh.md",
@@ -32,7 +37,16 @@
             {
               "slug": "intro",
               "zh": "zh/intro.md",
-              "en": "en/intro.md"
+              "en": "en/intro.md",
+              "navTitle": {
+                "zh": "使用指南",
+                "en": "Overview"
+              },
+              "description": {
+                "zh": "从会话归档、模型路由或项目知识库开始使用 1flowbase，选择部署方式，验证第一条记录并设置访问权限。",
+                "en": "Choose a self-hosted setup, back up agent history, publish a model or give an MCP client access to project records with 1flowbase."
+              },
+              "updatedAt": "2026-12-13"
             }
           ]
         },
@@ -46,12 +60,29 @@
             {
               "slug": "docker-aliyun-deploy",
               "zh": "zh/docker-aliyun-deploy.md",
-              "en": "en/docker-aliyun-deploy.md"
+              "en": "en/docker-aliyun-deploy.md",
+              "navTitle": {
+                "zh": "原生安装与 Docker",
+                "en": "Native and Docker setup"
+              },
+              "description": {
+                "zh": "下载 Windows、macOS 或 Linux 原生包，使用内置 PostgreSQL，或通过 Docker Compose 部署。核对 7800 和 3100 端口、首次登录及升级备份。",
+                "en": "Download 1flowbase for Windows, macOS or Linux with PostgreSQL included. Check ports, sign in, back up and upgrade, or deploy with Docker Compose."
+              },
+              "updatedAt": "2026-12-13"
             },
             {
               "slug": "docker-root-reset",
               "zh": "zh/docker-root-reset.md",
-              "en": "en/docker-root-reset.md"
+              "en": "en/docker-root-reset.md",
+              "navTitle": {
+                "zh": "容器登录与排障",
+                "en": "Docker login and recovery"
+              },
+              "description": {
+                "zh": "在自己的 1flowbase Docker 环境中检查服务状态、恢复管理员访问权限并排查容器启动问题。",
+                "en": "Check container status and restore administrator access on a 1flowbase Docker installation you manage."
+              }
             }
           ]
         },
@@ -65,7 +96,16 @@
             {
               "slug": "quickstart-mcp",
               "zh": "zh/quickstart-mcp.md",
-              "en": "en/quickstart-mcp.md"
+              "en": "en/quickstart-mcp.md",
+              "navTitle": {
+                "zh": "连接 MCP 客户端",
+                "en": "Connect an MCP client"
+              },
+              "description": {
+                "zh": "启用 MCP 实例，连接 Claude Code 或 Codex。按权限发现工具，查询模拟工单并用游标读取长记录。",
+                "en": "Connect Claude Code or Codex to an authorized MCP instance. Discover tools, look up a sample conversation and read longer responses with a cursor."
+              },
+              "updatedAt": "2026-12-13"
             }
           ]
         }
@@ -88,17 +128,43 @@
             {
               "slug": "smart-routing",
               "zh": "zh/smart-routing.md",
-              "en": "en/smart-routing.md"
+              "en": "en/smart-routing.md",
+              "navTitle": {
+                "zh": "智能路由",
+                "en": "Model routing"
+              },
+              "description": {
+                "zh": "给 Claude Code 等客户端配置统一模型入口，按任务选择模型，检查工具权限、回退和整条调用链的费用。",
+                "en": "Route tasks from a single AI endpoint to different models. Inspect branch decisions, tool access, fallback calls and total cost per task."
+              },
+              "updatedAt": "2026-12-13"
             },
             {
               "slug": "fusion-workflow",
               "zh": "zh/fusion-workflow.md",
-              "en": "en/fusion-workflow.md"
+              "en": "en/fusion-workflow.md",
+              "navTitle": {
+                "zh": "多模型并行工作流",
+                "en": "Parallel workflows"
+              },
+              "description": {
+                "zh": "在一个工作流里并行调用多个模型，比较回答并汇总为一个可调用的接口，检查分支轨迹和用量。",
+                "en": "Run multiple models in parallel, combine their responses in a workflow and expose it as a single endpoint with per-branch traces."
+              }
             },
             {
               "slug": "privacy-masking",
               "zh": "zh/privacy-masking.md",
-              "en": "en/privacy-masking.md"
+              "en": "en/privacy-masking.md",
+              "navTitle": {
+                "zh": "隐私脱敏与还原",
+                "en": "Privacy masking"
+              },
+              "description": {
+                "zh": "用自定义规则隐藏敏感项目编号，核对模型上游、SSE 客户端和 PostgreSQL 中的内容，区分还原输出与严格模式。",
+                "en": "Use a synthetic project ID to test AI gateway masking. Compare the upstream prompt, streamed response, local run data and audit records."
+              },
+              "updatedAt": "2026-12-13"
             }
           ]
         },
@@ -112,17 +178,43 @@
             {
               "slug": "agent-logs-local",
               "zh": "zh/agent-logs-local.md",
-              "en": "en/agent-logs-local.md"
+              "en": "en/agent-logs-local.md",
+              "navTitle": {
+                "zh": "会话路径与历史导入",
+                "en": "Back up agent history"
+              },
+              "description": {
+                "zh": "查看 Windows、macOS 和 Linux 上的 Claude Code 与 Codex 历史记录路径。保留模型配置，导入旧会话、启用 Hook，并验证 PostgreSQL 归档。",
+                "en": "Find Claude Code and Codex history on Windows, macOS and Linux. Import old transcripts and sync new sessions to PostgreSQL without changing providers."
+              },
+              "updatedAt": "2026-12-13"
             },
             {
               "slug": "token-bom",
               "zh": "zh/token-bom.md",
-              "en": "en/token-bom.md"
+              "en": "en/token-bom.md",
+              "navTitle": {
+                "zh": "Token 成本明细",
+                "en": "Token cost breakdown"
+              },
+              "description": {
+                "zh": "从运行轨迹拆解一次任务的模型调用、缓存、工具往返和重试，查明 Token 估算与供应商账单的差异。",
+                "en": "Trace token costs to individual calls, cache use, retries and tool results. Reconcile a run estimate with a provider invoice."
+              },
+              "updatedAt": "2026-12-13"
             },
             {
               "slug": "agent-logs-langfuse",
               "zh": "zh/agent-logs-langfuse.md",
-              "en": "en/agent-logs-langfuse.md"
+              "en": "en/agent-logs-langfuse.md",
+              "navTitle": {
+                "zh": "Langfuse 与 OTLP",
+                "en": "Langfuse and OTLP"
+              },
+              "description": {
+                "zh": "配置 Langfuse 连接，导出网关对话和本地采集记录，或把历史轨迹导入指定的 Agent Logs 应用。",
+                "en": "Connect Langfuse, export gateway conversations and collector traces, or import historical traces into a selected Agent Logs application."
+              }
             }
           ]
         },
@@ -136,17 +228,41 @@
             {
               "slug": "ordered-tree-tables",
               "zh": "zh/ordered-tree-tables.md",
-              "en": "en/ordered-tree-tables.md"
+              "en": "en/ordered-tree-tables.md",
+              "navTitle": {
+                "zh": "有序树状表",
+                "en": "Ordered-tree tables"
+              },
+              "description": {
+                "zh": "用自定义有序树表表示层级关系，按权限创建、查询、排序和移动节点，区分系统部门目录和可写数据模型。",
+                "en": "Model a hierarchy in PostgreSQL with an ordered-tree table. Read and move nodes and understand which operations require a writable custom model."
+              }
             },
             {
               "slug": "chatgpt-mcp-auth",
               "zh": "zh/chatgpt-mcp-auth.md",
-              "en": "en/chatgpt-mcp-auth.md"
+              "en": "en/chatgpt-mcp-auth.md",
+              "navTitle": {
+                "zh": "ChatGPT 授权",
+                "en": "ChatGPT authorization"
+              },
+              "description": {
+                "zh": "通过 OAuth 自动发现把 ChatGPT 连接到 1flowbase MCP 实例，核对授权页面、密钥范围和连接结果。",
+                "en": "Connect ChatGPT to a 1flowbase MCP instance through OAuth discovery. Review the consent screen, authorize the client and verify access."
+              }
             },
             {
               "slug": "mcp-tool-checks",
               "zh": "zh/mcp-tool-checks.md",
-              "en": "en/mcp-tool-checks.md"
+              "en": "en/mcp-tool-checks.md",
+              "navTitle": {
+                "zh": "MCP 工具权限检查",
+                "en": "Check MCP tools"
+              },
+              "description": {
+                "zh": "用只读示例检查 MCP 工具目录、参数契约、授权范围和返回字段，判断调用前需要核对哪些内容。",
+                "en": "Inspect MCP tool discovery, input contracts and permission boundaries with a read-only example that retrieves selected metadata fields."
+              }
             }
           ]
         }
@@ -169,22 +285,54 @@
             {
               "slug": "plugin-extensions",
               "zh": "zh/plugin-extensions.md",
-              "en": "en/plugin-extensions.md"
+              "en": "en/plugin-extensions.md",
+              "navTitle": {
+                "zh": "插件开发概览",
+                "en": "Plugin overview"
+              },
+              "description": {
+                "zh": "了解 1flowbase 插件如何声明能力、接入宿主并管理权限，从模型供应商和登录插件示例开始开发。",
+                "en": "Explore 1flowbase plugin capabilities, host interfaces and permissions, with examples for model providers and sign-in integrations."
+              }
             },
             {
               "slug": "plugin-model-provider",
               "zh": "zh/plugin-model-provider.md",
-              "en": "en/plugin-model-provider.md"
+              "en": "en/plugin-model-provider.md",
+              "navTitle": {
+                "zh": "模型供应商插件",
+                "en": "Model provider plugin"
+              },
+              "description": {
+                "zh": "实现并接入自己的模型供应商插件，了解配置、密钥、调用接口与模型网关之间的关系。",
+                "en": "Build a model provider plugin for 1flowbase and see how provider configuration, credentials and model calls fit into the gateway."
+              }
             },
             {
               "slug": "plugin-github-login",
               "zh": "zh/plugin-github-login.md",
-              "en": "en/plugin-github-login.md"
+              "en": "en/plugin-github-login.md",
+              "navTitle": {
+                "zh": "GitHub 登录",
+                "en": "GitHub sign-in"
+              },
+              "description": {
+                "zh": "为自托管实例配置 GitHub OAuth 登录，核对回调地址、绑定已有账号并验证登录入口。",
+                "en": "Configure GitHub OAuth for a self-hosted instance. Set up callbacks, link an existing account and verify the sign-in flow."
+              }
             },
             {
               "slug": "plugin-composition",
               "zh": "zh/plugin-composition.md",
-              "en": "en/plugin-composition.md"
+              "en": "en/plugin-composition.md",
+              "navTitle": {
+                "zh": "插件组合与事件",
+                "en": "Plugin composition"
+              },
+              "description": {
+                "zh": "了解插件之间如何组合能力、触发事件并交付给订阅方，检查授权和数据所有权边界。",
+                "en": "See how plugins compose capabilities and deliver events to subscribers, including host authorization checks and data ownership boundaries."
+              }
             }
           ]
         },
@@ -198,27 +346,67 @@
             {
               "slug": "architecture",
               "zh": "zh/architecture.md",
-              "en": "en/architecture.md"
+              "en": "en/architecture.md",
+              "navTitle": {
+                "zh": "系统架构",
+                "en": "Architecture"
+              },
+              "description": {
+                "zh": "按 Rust crate 了解 1flowbase 的架构分层、职责和依赖关系，定位 API、运行时和数据访问相关代码。",
+                "en": "Follow the Rust crate boundaries in 1flowbase and locate the code responsible for APIs, runtime behavior and persistence."
+              }
             },
             {
               "slug": "request-lifecycle",
               "zh": "zh/request-lifecycle.md",
-              "en": "en/request-lifecycle.md"
+              "en": "en/request-lifecycle.md",
+              "navTitle": {
+                "zh": "请求生命周期",
+                "en": "Request lifecycle"
+              },
+              "description": {
+                "zh": "从请求入口追踪一次调用，了解路由、执行和结果返回如何跨越不同模块。",
+                "en": "Trace a 1flowbase invocation from request handling and routing through execution to the final response."
+              }
             },
             {
               "slug": "event-lifecycle",
               "zh": "zh/event-lifecycle.md",
-              "en": "en/event-lifecycle.md"
+              "en": "en/event-lifecycle.md",
+              "navTitle": {
+                "zh": "事件生命周期",
+                "en": "Event lifecycle"
+              },
+              "description": {
+                "zh": "跟踪请求、插件和事件从触发到处理的过程，理解业务操作和事件交付的关系。",
+                "en": "Follow requests, plugins and events through the 1flowbase runtime to understand when changes trigger event delivery."
+              }
             },
             {
               "slug": "event-catalog",
               "zh": "zh/event-catalog.md",
-              "en": "en/event-catalog.md"
+              "en": "en/event-catalog.md",
+              "navTitle": {
+                "zh": "系统事件目录",
+                "en": "System events"
+              },
+              "description": {
+                "zh": "按系统事件目录查找可订阅事件和触发条件，为业务通知和工作流选择合适的事件来源。",
+                "en": "Browse available system events and their triggers when choosing an event source for notifications or workflows."
+              }
             },
             {
               "slug": "log-structure",
               "zh": "zh/log-structure.md",
-              "en": "en/log-structure.md"
+              "en": "en/log-structure.md",
+              "navTitle": {
+                "zh": "日志表结构",
+                "en": "Log schema"
+              },
+              "description": {
+                "zh": "对照任务列表、会话轮次和执行轨迹，了解 1flowbase 在 PostgreSQL 中如何组织运行记录及上下文。",
+                "en": "Map task lists, conversation turns and execution traces to the PostgreSQL tables that back 1flowbase run history."
+              }
             }
           ]
         }
@@ -241,17 +429,42 @@
             {
               "slug": "glm-vision",
               "zh": "zh/glm-vision.md",
-              "en": "en/glm-vision.md"
+              "en": "en/glm-vision.md",
+              "navTitle": {
+                "zh": "给文本模型添加视觉工具",
+                "en": "Vision tools for text models"
+              },
+              "description": {
+                "zh": "在 Claude Code 中通过多模态工具让 GLM-5.2 处理图片，验证 media 输入、视觉模型输出和普通文本请求。",
+                "en": "Use a vision tool with a text coding model in Claude Code. Test image interception, media input and the vision response with a control request."
+              },
+              "updatedAt": "2026-12-13"
             },
             {
               "slug": "gateway-evaluation",
               "zh": "zh/gateway-evaluation.md",
-              "en": "en/gateway-evaluation.md"
+              "en": "en/gateway-evaluation.md",
+              "navTitle": {
+                "zh": "网关上线验证",
+                "en": "Gateway rollout"
+              },
+              "description": {
+                "zh": "在团队接入自托管 AI 网关前，验证请求兼容性、权限、日志和回退行为，记录可复查的验收证据。",
+                "en": "Evaluate a self-hosted AI gateway before a team rollout. Test request compatibility, permissions, logging and failure handling."
+              }
             },
             {
               "slug": "run-review-evaluation",
               "zh": "zh/run-review-evaluation.md",
-              "en": "en/run-review-evaluation.md"
+              "en": "en/run-review-evaluation.md",
+              "navTitle": {
+                "zh": "搭建运行评审应用",
+                "en": "Run review app"
+              },
+              "description": {
+                "zh": "将 AI 运行记录整理成内部评审应用，明确原始证据和人工审核结果，验证团队复查流程。",
+                "en": "Build an internal review application from AI run logs. Keep source evidence and human review decisions separate and verify the review flow."
+              }
             }
           ]
         }

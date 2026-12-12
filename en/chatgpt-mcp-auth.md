@@ -22,7 +22,7 @@ The API key field and notices remain above the tabs. You do not need to enter or
 - **OAuth configuration enabled:** copy the server URL.
 - **ChatGPT authorization is not enabled for this deployment:** this usually indicates an older release. Update the API and frontend first.
 
-![Copy the server URL from the ChatGPT tab in 1flowbase](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/connect-chatgpt.png?v=origin-20261006)
+![Copy the server URL from the ChatGPT tab in 1flowbase](../assets/docs/chatgpt-mcp/connect-chatgpt.png)
 
 The screenshots show the Chinese UI, with private deployment hostnames redacted. This guide uses the official website, `https://1flowbase.taichuy.com/`, as an example hostname. Replace it with your deployment's public HTTPS address. The example does not imply that the website hosts this MCP instance.
 
@@ -45,7 +45,7 @@ Open **Create custom MCP server** in ChatGPT. The name and location of this opti
 | Connection | Select Server URL and paste the full URL from Step 1 |
 | Authentication | Select **OAuth** |
 
-![OAuth settings for a custom MCP server in ChatGPT](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/chatgpt-create.png?v=origin-20261006)
+![OAuth settings for a custom MCP server in ChatGPT](../assets/docs/chatgpt-mcp/chatgpt-create.png)
 
 Expand **Advanced OAuth settings** and check the following:
 
@@ -70,7 +70,7 @@ ChatGPT should open the 1flowbase authorization page during connection.
 2. Enter your 1flowbase user API key in the **API Key** field.
 3. Click **Verify API key**.
 
-![Enter your API key and click Verify API key](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/authorize-key.png?v=origin-20261006)
+![Enter your API key and click Verify API key](../assets/docs/chatgpt-mcp/authorize-key.png)
 
 You do not need your admin-console username or password, and you do not need to save the key in the MCP client configuration dialog.
 
@@ -86,7 +86,7 @@ After verification, 1flowbase clears the API key field and shows:
 | MCP instance | The instance you intend to connect |
 | Authorized workspace | The workspace associated with your API key |
 
-![Review the workspace and MCP instance, then approve access](https://raw.githubusercontent.com/wiki/taichuy/1flowbase/assets/chatgpt-mcp/authorize-consent.png?v=origin-20261006)
+![Review the workspace and MCP instance, then approve access](../assets/docs/chatgpt-mcp/authorize-consent.png)
 
 If the details are correct, click **Authorize and return**.
 

@@ -3,12 +3,7 @@
   "defaultSlug": "intro",
   "license": {
     "zh": "zh/license.md",
-    "en": "en/license.md",
-    "description": {
-      "zh": "1flowbase 社区版采用 Apache-2.0，允许商用。了解许可证要求、社区品牌保留请求，以及尚未推出的多租户和白标计划。",
-      "en": "Review commercial use under Apache 2.0, the community branding request and the status of future multi-tenant and white-label plans."
-    },
-    "updatedAt": "2026-12-13"
+    "en": "en/license.md"
   },
   "showcase": {
     "zh": "showcase/zh.md",

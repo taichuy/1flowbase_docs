@@ -1,28 +1,16 @@
-# Connect Claude Code and Codex to 1flowbase via MCP
+# Connect Claude Code and Codex to Internal Tools via MCP
 
-You can expose 1flowbase as a remote HTTP MCP server and connect it to your local Agent (Codex CLI, Codex App, Claude Code, OpenCode, or any HTTP-capable MCP client) so the Agent can discover and operate your workspace capabilities directly.
+An MCP instance exposes a catalog. The current account still needs permission to read each business record. Start with what you already have.
 
-```text
-Settings → MCP Management: copy the official 1flowbase instance (decoupled from bundle updates)
-                                           ↓
-       Edit the copied instance: change status from draft to enabled
-                                           ↓
-     Click "Connect client": generate and enter a 1flowbase user API key
-                                           ↓
-Connect from your client:
-  ├─ Codex / Claude Code / OpenCode ──► Run the generated CLI command
-  ├─ Codex App (Desktop GUI)        ──► Enter URL + Authorization header in UI
-  ├─ Generic HTTP MCP clients       ──► Copy the Complete JSON configuration
-  └─ ChatGPT Web                    ──► Use OAuth auto-discovery (separate guide)
-                                           ↓
-       Run a read-only directory listing in your local Agent to verify
-```
+- **An endpoint and a personal key.** Go to step 4 to connect one client, then use step 5 to check discovery and read access. Keep credentials out of chat.
+- **The order exercise.** [Build the table](https://1flowbase.taichuy.com/docs/first-order-table/), [enter three orders](https://1flowbase.taichuy.com/docs/order-entry-page/) and [mount one lookup tool](https://1flowbase.taichuy.com/docs/order-lookup-mcp/). Use `order_reader` with separate test credentials and skip the steps for copying the built-in instance.
+- **An administrator reusing the official catalog.** Start with step 1. Review the copied mounts before enabling the instance and keep only the actions you need.
 
 > The screenshots show the Chinese UI with private domains and API keys redacted. This guide uses `https://YOUR_HOST` as the example base URL and `1flowbase_copy` as the example `instance_id`; replace both with your actual deployment URL and instance ID.
 
 ---
 
-## Prerequisites
+## Before copying the official instance
 
 - A running 1flowbase deployment reachable from the machine where your local Agent runs (for local debugging you can use a local address; across machines, use a reachable HTTPS hostname or LAN address rather than `localhost`).
 - A signed-in account with permissions for **MCP Management** and **API Key** management.
@@ -69,7 +57,9 @@ A newly copied instance starts in `draft` status and cannot be called by externa
 
 ---
 
-## Step 3: Open Client Configuration and Enter Your API Key
+## Step 3. Get a personal key and client settings
+
+Use a dedicated key bound to the role required for this task. Give a guest a separate profile and session so you do not accidentally reuse an administrator identity.
 
 1. Back in the **MCP Instances** list, confirm `1flowbase_copy` is `enabled` and click the **Connect client** icon (link icon) in the action column.
 
@@ -154,8 +144,9 @@ Restart or reload your local Agent client so the new MCP configuration takes eff
    - `mcp_call`: invoke a specific tool
    - `mcp_result`: paginate remaining output when a result exceeds the inline character budget
 2. **Run a read-only smoke test**: Ask your local Agent:
-   > "Use the 1flowbase MCP server to list the top-level groups in the root directory. Do not make any write changes."
-3. **Success signal**: The Agent calls `mcp_list` and returns the groups configured in your 1flowbase instance, confirming connectivity, authentication, and workspace routing.
+   > "Use the 1flowbase MCP server to list the tools and groups at the root. Do not make any changes."
+3. **Verify discovery.** `mcp_list` should return the groups or tools expected for the current account. An instance such as `order_reader` can have one tool at the root and no groups.
+4. **Check read access separately.** Inspect the input with `mcp_get`, read one authorized sample record and repeat in a guest profile. In the [order lookup test](https://1flowbase.taichuy.com/docs/order-lookup-mcp/), both accounts saw the tool but only Support received an order status.
 
 ---
 
@@ -201,10 +192,13 @@ If the tools are missing, check the template, mounted operations and user permis
 
 ## Troubleshooting
 
+If `codex mcp list` fails with `invalid transport`, check your local entry first. [Compare seven Codex CLI tests or generate an HTTP entry](https://1flowbase.taichuy.com/blog/codex-mcp-invalid-transport/#codex-mcp-config) to check `url` and `command`. Keep the token off the page.
+
 | Symptom | Likely cause and fix |
 | --- | --- |
 | Connection returns 404 or instance unavailable | Confirm Step 2 is complete (`status` changed from `draft` to `enabled`) and check that the `instance_id` at the end of the URL matches exactly. |
-| 401 / 403 authentication failure | Verify the header is `Authorization: Bearer <API_KEY>` (one space after `Bearer`, no stray quotes or newlines), and confirm the API key is active and belongs to a user/workspace with access to this MCP instance. |
+| Endpoint returns 401 | Check spacing in `Authorization: Bearer <API_KEY>`, ownership and expiry. Replace revoked keys. |
+| Discovery works but lookup fails | Inspect the JSON-RPC error. HTTP 200 can contain `Tool execution failed`. For a 403 on the data API check the role's View action, the table scope and the current workspace. |
 | Local client cannot reach a remote 1flowbase server | Make sure the URL does not point to `localhost` or `127.0.0.1`; use a hostname/IP reachable from the client machine and ensure your reverse proxy forwards `/api/mcp/*`. |
 | Client only shows 4 tools | Expected behavior: 1flowbase exposes `mcp_list`, `mcp_get`, `mcp_call`, and `mcp_result` for on-demand discovery so your Agent's context window is not flooded. |
 | Need to rotate or revoke the API key | Revoke the old key and create a new one under **Settings → API key** (`/settings/api-key-authentication`), then re-run the client update command or update the header. If you clicked **Save** in the modal earlier, click **Clear credential** or save the new key. |

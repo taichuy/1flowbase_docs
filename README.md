@@ -6,6 +6,8 @@ Official documentation source repository for [1flowbase](https://1flowbase.taich
 | --- | --- | --- |
 | Archive Claude Code and Codex sessions | [Find and import history](en/agent-logs-local.md) | [定位和导入历史会话](zh/agent-logs-local.md) |
 | Run 1flowbase locally | [Native packages or Docker](en/docker-aliyun-deploy.md) | [原生包与 Docker 部署](zh/docker-aliyun-deploy.md) |
+| Create an order table and form | [Table](en/first-order-table.md) · [Form](en/order-entry-page.md) | [建订单表](zh/first-order-table.md) · [设计录入页](zh/order-entry-page.md) |
+| Test a read-only MCP tool with two accounts | [Order lookup](en/order-lookup-mcp.md) | [验证客服与访客的查询权限](zh/order-lookup-mcp.md) |
 | Check what leaves the gateway | [Test a masking rule](en/privacy-masking.md) | [验证隐私脱敏](zh/privacy-masking.md) |
 | Connect a client with scoped permissions | [MCP setup](en/quickstart-mcp.md) | [MCP 权限与接入](zh/quickstart-mcp.md) |
 

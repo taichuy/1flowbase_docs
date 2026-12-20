@@ -1,28 +1,14 @@
-# Mount Vision Tools on Text Coding Models
+# How to use a vision model when Claude Code and GLM miss a screenshot
 
-GLM-5.2 is becoming a popular coding model for Claude Code, OpenCode, Cline, and other agentic development tools. It is strong at long-context coding work, but in many coding-agent setups it should still be treated as a text-first model. For example, Z.ai's own model switching guide tells Cline users to disable image support when configuring GLM-5.2.
+If your GLM endpoint accepts text only, let a vision model read the screenshot first. A 1flowbase workflow can pass the extracted labels and their positions to GLM for coding. Claude Code connects to the published workflow through one endpoint.
 
-That creates a practical problem:
+First check whether your current endpoint can already read images. If it can, you may be able to skip the extra call. If the client sends no attachment, fix the client or model settings before changing the gateway.
 
-```text
-Claude Code can receive a screenshot.
-GLM-5.2 is strong at reasoning and coding.
-But the GLM-5.2 text model path should not receive raw image input directly.
-```
+## Choose your starting point
 
-1flowbase solves this by turning a workflow into a virtual model endpoint. The client still calls one model name, but 1flowbase can intercept image input, call a multimodal model as a tool, return structured visual context to GLM-5.2, and keep the whole execution trace visible.
-
-The result is a Claude-compatible or OpenAI-compatible endpoint that behaves like a multimodal coding model:
-
-```text
-Claude Code
-  -> 1flowbase virtual model endpoint
-  -> GLM-5.2 main text model
-  -> mounted vision tool
-  -> GLM-5V-Turbo / Gemini / GPT vision model
-  -> structured visual result
-  -> GLM-5.2 final coding answer
-```
+- **Test an existing workflow.** Use the [image test card on this page](https://1flowbase.taichuy.com/docs/glm-vision/#vision-check) for two controlled requests. You can leave private screenshots on your device.
+- **Build the route.** You need a 1flowbase workspace with workflow editing access, a text model and a model that accepts images. [Verify a text request](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/) before adding the vision branch.
+- **Check data handling.** The vision provider receives the image. The text provider may receive the extracted content. Use a synthetic image first and check the data policies and pricing of both providers.
 
 This guide is based on the original Linux.do demo: [1flowbase 重磅升级 - 将文本模型升级多模态 - GLM 5.2, DeepSeek V4 均跑通验证](https://linux.do/t/topic/2398693).
 
@@ -270,11 +256,18 @@ Check that the required `media` input exists. In the Linux.do demo, missing medi
 **The workflow is too expensive.**
 Only call the vision tool when image media exists or when the user explicitly asks for visual analysis. Keep normal text-only coding requests on the GLM-5.2 main path.
 
-## How can I verify that the vision tool ran?
+## Verify that the vision tool ran
 
-Send a plain coding question first. Then attach a synthetic image containing a short random phrase absent from the prompt. Ask for the phrase and its location in the image.
+1. **Text control.** In a fresh chat, ask the published workflow to add 12 and 7. Record the time. Expect 19 and no vision call in that trace.
+2. **Image test.** [Generate a test card](https://1flowbase.taichuy.com/docs/glm-vision/#vision-check), download the PNG and attach it to a new chat with the same workflow. Ask for the six characters and their position in the grid. Keep the answer out of the message and filename.
+3. **Compare the evidence.** Check the second trace for `media`, the vision tool result and the final reply. Both answers should match the image and position. The final answer alone cannot tell you which model ran.
 
-Compare the two traces. Check the `media` input, tool call and vision response in the second run. If the tool found the phrase but the final response missed it, inspect synthesis. If the text-only control also triggered vision, inspect the interception condition. Keep customer data and real credentials out of the test.
+| Observation | Check first |
+| --- | --- |
+| No image in the request | Verify the attachment and the client's image support |
+| Image in request but no `media` in the tool input | Compare `media_kind` and `argument_path` with the tool definition |
+| Correct vision result but missing characters in the reply | Check that the synthesis step receives the tool output |
+| Vision also ran on the text control | Restrict the trigger to messages with an image and repeat both tests |
 
 ## Core idea
 
@@ -290,7 +283,7 @@ If you are using GLM-5.2 in Claude Code and need image understanding, do not wai
 
 If this guide was your entry point, the next question is usually cost, routing, or multi-model composition:
 
-- [Token Bill of Materials for Claude Code Agents](https://1flowbase.taichuy.com/docs/token-bom/): see where the image workflow spent tokens, cache hits, tool calls, latency, and failed steps.
+- [Inspect token usage from a local session](https://1flowbase.taichuy.com/docs/token-bom/). The viewer reads recorded usage. Use the workflow trace for tool results and node latency.
 - [Smart LLM Routing for AI Agents](https://1flowbase.taichuy.com/docs/smart-routing/): route image inspection, cheap subtasks, strong reasoning, and fallback behind one client endpoint.
 - [Fusion-Style Workflows](https://1flowbase.taichuy.com/docs/fusion-workflow/): turn multiple model perspectives into one observable virtual model.
 

@@ -1,18 +1,22 @@
-# Token Cost Accounting & Run Traces
-A Claude Code agent run looks like one request from the outside.
+# Claude Code & Codex Token Usage Analyzer
 
-In practice, it may contain model calls, cache hits, tool callbacks, routed sub-agents, retries, file reads, image inspection, branch LLM calls, and final synthesis. The final answer is only the receipt. The useful debugging object is the run path.
+## How two replies add up to 5,400 tokens
 
-That is what a Token Bill of Materials is:
+The [web viewer](https://1flowbase.taichuy.com/docs/token-bom/#session-demo) opens with a fictional order conversation. Both replies mention Friday. The shorter second reply still reads 1,600 cached tokens.
 
-```text
-Token BOM = the per-run breakdown of model calls, input tokens, output tokens,
-cache-hit tokens, tool callbacks, latency, failure status, and routed work.
-```
+| Claude Code example | Input | Cache read | Cache write | Output | Total |
+| --- | --- | --- | --- | --- | --- |
+| First turn | 1,600 | 700 | 300 | 600 | 3,200 |
+| Second turn | 400 | 1,600 | 0 | 200 | 2,200 |
+| Combined | 2,000 | 2,300 | 300 | 800 | 5,400 |
 
-For AI agents, the final answer is not enough. You need to know where the tokens went.
+You can also open one session you have permission to read. The viewer counts the latest Claude Code usage per message ID, falling back to request ID. For Codex it uses the last `total_token_usage` snapshot. Input already includes cached tokens and output includes reasoning. Adding consecutive snapshots would count earlier turns twice.
 
-## Why Claude Code agents need a Token BOM
+These counts only cover the available log. Check the provider for subscription limits and charges. To investigate retries or multiple model calls, inspect a run trace as described below.
+
+## Trace a total back to the calls that produced it
+
+A Token Bill of Materials (Token BOM) is a breakdown of a run by model call. It pairs input, cache and output counts with latency and tool activity so you can distinguish a follow-up question from a retry or a handoff to another model.
 
 Coding agents are no longer simple chat sessions. A single request can trigger:
 

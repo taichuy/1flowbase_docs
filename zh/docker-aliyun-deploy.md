@@ -26,6 +26,8 @@
 3. 在 Windows 双击 `1flowbase.exe`，或在 macOS 和 Linux 安装目录以普通用户执行 `./start.sh`。保留终端窗口，浏览器会自动打开 `http://127.0.0.1:7800`。
 4. 登录后可以[归档已有的 Claude Code 和 Codex 会话](https://1flowbase.taichuy.com/zh/docs/agent-logs-local/)，或[发布第一个网关模型](https://1flowbase.taichuy.com/zh/templates/ai-gateway-form-router/)。
 
+第一次接触 1flowbase，也可以[建一张订单表](https://1flowbase.taichuy.com/zh/docs/first-order-table/)。练习数据在网页上，不需要模型或密钥。
+
 原生包打不开时，先检查终端报错和目录写权限。默认的 `7800` 是服务端口，`35432` 是随包 PostgreSQL 的本机端口。端口冲突时先核对占用情况。若调整 `API_SERVER_ADDR`，也要更新 `API_ALLOWED_ORIGINS`。查看[原生便携版配置说明](https://github.com/taichuy/1flowbase/blob/main/docker/native/README_CN.md)。
 
 ### 停止、备份和升级
@@ -186,6 +188,8 @@ docker compose up -d
 如果机器使用独立的 Compose v2 命令，使用 `docker-compose up -d`。
 
 在本机打开 `http://localhost:3100`，使用 `root` 和首次启动前设置的密码登录。开放远程访问前先配置 HTTPS 和访问控制。
+
+能进入工作台后，试着[创建订单表和录入页面](https://1flowbase.taichuy.com/zh/docs/first-order-table/)，刷新后检查记录是否保留。
 
 检查状态和健康接口：
 

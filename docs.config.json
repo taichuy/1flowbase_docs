@@ -38,10 +38,10 @@
                 "en": "Overview"
               },
               "description": {
-                "zh": "从会话归档、模型路由或项目知识库开始使用 1flowbase，选择部署方式，验证第一条记录并设置访问权限。",
-                "en": "Choose a self-hosted setup, back up agent history, publish a model or give an MCP client access to project records with 1flowbase."
+                "zh": "从零搭建一个能录入订单的页面，验证两种 MCP 读取权限，或直接排查会话归档、模型网关和看图问题。",
+                "en": "Build an order form, test a read-only MCP tool with two users, or find a guide to session history, gateway setup and screenshot troubleshooting."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-20"
             }
           ]
         },
@@ -64,7 +64,7 @@
                 "zh": "下载 Windows、macOS 或 Linux 原生包，使用内置 PostgreSQL，或通过 Docker Compose 部署。核对 7800 和 3100 端口、首次登录及升级备份。",
                 "en": "Download 1flowbase for Windows, macOS or Linux with PostgreSQL included. Check ports, sign in, back up and upgrade, or deploy with Docker Compose."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-20"
             },
             {
               "slug": "docker-root-reset",
@@ -89,6 +89,48 @@
           },
           "items": [
             {
+              "slug": "first-order-table",
+              "zh": "zh/first-order-table.md",
+              "en": "en/first-order-table.md",
+              "navTitle": {
+                "zh": "1. 建一张订单表",
+                "en": "1. Create an order table"
+              },
+              "description": {
+                "zh": "在 1flowbase 主数据源新建普通表，添加订单号、客户、状态和预计送达日。用截图检查字段 Code、必填和唯一规则。",
+                "en": "Create a table in the built-in data source, add four short text fields and verify that order numbers are required and unique."
+              },
+              "updatedAt": "2026-12-19"
+            },
+            {
+              "slug": "order-entry-page",
+              "zh": "zh/order-entry-page.md",
+              "en": "en/order-entry-page.md",
+              "navTitle": {
+                "zh": "2. 设计订单录入页",
+                "en": "2. Build an entry form"
+              },
+              "description": {
+                "zh": "给订单表添加菜单、列表和新增表单，解决点新增后弹窗为空的问题。录入三笔示例，刷新并检查重复订单。",
+                "en": "Create a page, table block and working Add dialog in 1flowbase. Enter three sample orders, refresh the list and test a duplicate order number."
+              },
+              "updatedAt": "2026-12-19"
+            },
+            {
+              "slug": "order-lookup-mcp",
+              "zh": "zh/order-lookup-mcp.md",
+              "en": "en/order-lookup-mcp.md",
+              "navTitle": {
+                "zh": "3. 验证 MCP 查单权限",
+                "en": "3. Test MCP read access"
+              },
+              "description": {
+                "zh": "把查询订单的 GET 接口挂到 MCP，用客服和访客两个账号交叉验证。区分 401、数据接口 403、工具调用失败和订单不存在。",
+                "en": "Mount a read-only order lookup in 1flowbase. Compare a support account and a guest over HTTP MCP and tell a denied call from an empty result."
+              },
+              "updatedAt": "2026-12-19"
+            },
+            {
               "slug": "quickstart-mcp",
               "zh": "zh/quickstart-mcp.md",
               "en": "en/quickstart-mcp.md",
@@ -97,10 +139,10 @@
                 "en": "Connect an MCP client"
               },
               "description": {
-                "zh": "启用 MCP 实例，连接 Claude Code 或 Codex。按权限发现工具，查询模拟工单并用游标读取长记录。",
-                "en": "Connect Claude Code or Codex to an authorized MCP instance. Discover tools, look up a sample conversation and read longer responses with a cursor."
+                "zh": "在 Claude Code 或 Codex 中连接 1flowbase，核对 MCP 目录与数据权限。用两个测试身份查订单，区分配置错误、认证失败和业务拒绝。",
+                "en": "Connect Claude Code or Codex to 1flowbase. Test MCP discovery, verify order access with two accounts and diagnose configuration or authorization failures."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-20"
             }
           ]
         }
@@ -179,10 +221,10 @@
                 "en": "Back up agent history"
               },
               "description": {
-                "zh": "查看 Windows、macOS 和 Linux 上的 Claude Code 与 Codex 历史记录路径。保留模型配置，导入旧会话、启用 Hook，并验证 PostgreSQL 归档。",
-                "en": "Find Claude Code and Codex history on Windows, macOS and Linux. Import old transcripts and sync new sessions to PostgreSQL without changing providers."
+                "zh": "先在客户端选择历史会话，或在浏览器里用示例练习搜索。查看 Windows、macOS 和 Linux 的会话路径，再按需备份到 PostgreSQL。",
+                "en": "Resume a chat in Claude Code or Codex, try searching a sample, find local sessions on Windows, macOS or Linux and back them up to PostgreSQL."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-20"
             },
             {
               "slug": "token-bom",
@@ -193,10 +235,10 @@
                 "en": "Token cost breakdown"
               },
               "description": {
-                "zh": "从运行轨迹拆解一次任务的模型调用、缓存、工具往返和重试，查明 Token 估算与供应商账单的差异。",
-                "en": "Trace token costs to individual calls, cache use, retries and tool results. Reconcile a run estimate with a provider invoice."
+                "zh": "用两次问答了解普通输入、缓存和输出分别占多少 Token。可选用本机 JSONL 核对自己的会话，了解用量、账单与套餐余额的区别。",
+                "en": "Explore two example turns, compare input, cache and output, then optionally check your local JSONL. Learn how usage differs from charges and subscription limits."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-20"
             },
             {
               "slug": "agent-logs-langfuse",
@@ -426,14 +468,14 @@
               "zh": "zh/glm-vision.md",
               "en": "en/glm-vision.md",
               "navTitle": {
-                "zh": "给文本模型添加视觉工具",
-                "en": "Vision tools for text models"
+                "zh": "Claude Code 与 GLM 看图",
+                "en": "Use vision with Claude Code"
               },
               "description": {
-                "zh": "在 Claude Code 中通过多模态工具让 GLM-5.2 处理图片，验证 media 输入、视觉模型输出和普通文本请求。",
-                "en": "Use a vision tool with a text coding model in Claude Code. Test image interception, media input and the vision response with a control request."
+                "zh": "Claude Code 里的 GLM 只能读文本时，如何让视觉模型处理截图？用本地生成的四格测试图，核对图片传参、工具返回值和最终回复。",
+                "en": "Route screenshots from Claude Code to a vision model when GLM only accepts text. Generate a test image and compare tool input, output and the final reply."
               },
-              "updatedAt": "2026-12-13"
+              "updatedAt": "2026-12-19"
             },
             {
               "slug": "gateway-evaluation",

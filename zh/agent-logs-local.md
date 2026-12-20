@@ -1,6 +1,8 @@
-# Claude Code 和 Codex 历史记录在哪里？如何备份到 PostgreSQL
+# Claude Code 和 Codex 历史记录在哪？查找、继续和备份会话
 
-Claude Code 默认把项目会话存放在 `~/.claude/projects/`，Codex 的本地会话位于 `~/.codex/sessions/`，归档会话还要查 `~/.codex/archived_sessions/`。先看文件是否仍在。只想找回一段对话时，可以直接在本机检查这些目录，无需部署服务。
+如果只想接着聊，先在原项目目录运行 `claude --resume` 或 `codex resume`，从列表选择对话。继续最近一次可用 `claude --continue` 或 `codex resume --last`。想先试试搜索，可以在[网页版的示例会话](https://1flowbase.taichuy.com/zh/docs/agent-logs-local/#session-demo)输入「周五」，第 2 行和第 4 行会各出现一条回答。
+
+Claude Code 默认把项目会话存放在 `~/.claude/projects/`，Codex 的本地会话位于 `~/.codex/sessions/`，归档会话还要查 `~/.codex/archived_sessions/`。只有在列表中找不到目标、要查原文或想做备份时，才需要检查这些文件。
 
 ## 先找到原始会话
 

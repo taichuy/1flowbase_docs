@@ -1,27 +1,16 @@
-# 用 MCP 连接 Claude Code 和 Codex，按权限查询会话
-你可以把 1flowbase 暴露为一个远程 HTTP MCP 服务器，交给本地 Agent（Codex CLI、Codex App、Claude Code、OpenCode 或任意支持 HTTP MCP 的客户端）直接发现并调用工作区内的能力。
+# 用 MCP 连接 Claude Code 和 Codex，按权限查订单
 
-```text
-设置 → MCP 管理：复制官方 1flowbase 实例（脱离配置包更新覆盖）
-                          ↓
-      编辑复制出的实例：将状态从 draft 改为 enabled
-                          ↓
-   点击「连接客户端」：生成并填入 1flowbase 用户 API Key
-                          ↓
-按客户端接入：
-  ├─ Codex / Claude Code / OpenCode ──► 复制 CLI 一键命令执行
-  ├─ Codex App 桌面端               ──► 图形界面填 URL + Authorization 标头
-  ├─ 通用 HTTP MCP 客户端           ──► 复制「通用」标签的完整 JSON
-  └─ ChatGPT Web 端                 ──► 使用 OAuth 自动发现（见专篇）
-                          ↓
-     在本地 Agent 中执行一次只读目录查询，确认接管成功
-```
+先确认自己手里有什么。MCP 实例提供工具目录，供客户端查找工具。每次读取业务数据还需要当前账号有对应权限。
+
+- **已有实例地址和个人密钥。** 直接看下方第四步，选一种客户端接入。接着用第五步检查目录和查询结果。请勿把真实密钥贴进对话。
+- **想用订单练习验证权限。** 先[建表](https://1flowbase.taichuy.com/zh/docs/first-order-table/)、[录入三笔订单](https://1flowbase.taichuy.com/zh/docs/order-entry-page/)，再[创建只挂一个查询工具的实例](https://1flowbase.taichuy.com/zh/docs/order-lookup-mcp/)。使用 `order_reader` 和各自测试角色的密钥，跳过下面复制官方实例的步骤。
+- **管理员想沿用官方工具目录。** 从第一步开始，先复制一个独立实例。启用前核对挂载的工具，只保留这次需要的操作。
 
 > 本文截图来自实际控制台页面，域名与 API Key 均已脱敏打码；示例地址统一使用 `https://YOUR_HOST`、示例实例 ID 使用 `1flowbase_copy`，操作时请替换为你的实际访问地址与实例 ID。
 
 ---
 
-## 准备工作
+## 复制官方实例前的准备
 
 - 1flowbase 服务已运行，且运行本地 Agent 的机器能够访问该服务地址（本机调试可用本机地址，跨机器访问请使用公网或局域网可达的 HTTPS 地址，不要填 `localhost`）。
 - 当前登录账号具备 **MCP 管理** 与 **API Key 管理** 权限。
@@ -68,7 +57,9 @@
 
 ---
 
-## 第三步：获取客户端配置并填入 API Key
+## 第三步 获取客户端配置与个人密钥
+
+请给客户端使用绑定到当前任务所需角色的专用密钥。验证访客时使用单独的配置和会话，避免沿用管理员身份。
 
 1. 回到 **MCP 实例** 列表，确认 `1flowbase_copy` 状态已变为 `enabled`，点击操作栏的 **连接客户端** 图标（链接图标）。
 
@@ -153,8 +144,9 @@ ChatGPT Web 端采用 **OAuth 自动发现 + 1flowbase API Key 授权页** 流�
    - `mcp_call`：执行具体工具调用
    - `mcp_result`：当返回内容超过内联预算时分页续读完整结果
 2. **发一条只读指令验证**：在本地 Agent 对话框中输入类似指令：
-   > “用 1flowbase MCP 列出根目录下的可用分组，先不要执行任何写操作。”
-3. **完成标志**：Agent 成功调用 `mcp_list` 并返回你在 1flowbase 实例中配置的分组列表，说明连接、认证与工作区路由全部打通。
+   > “用 1flowbase MCP 列出根目录下的分组和工具，先不要执行任何写操作。”
+3. **确认目录。** `mcp_list` 应列出该身份预期能看到的分组或工具。只在根目录挂一个工具的 `order_reader` 没有分组，也能正常工作。
+4. **单独验证读取权限。** 用 `mcp_get` 确认参数，再查一条已获授权的样例记录。按[订单查询对照表](https://1flowbase.taichuy.com/zh/docs/order-lookup-mcp/)换访客重试。我们看到两边都能列出工具，只有客服读到发货状态。
 
 ---
 
@@ -200,10 +192,13 @@ ChatGPT Web 端采用 **OAuth 自动发现 + 1flowbase API Key 授权页** 流�
 
 ## 常见问题与排障
 
+如果一运行 `codex mcp list` 就报 `invalid transport`，先检查本机配置。对照[七组 Codex CLI 实验和 HTTP 配置生成器](https://1flowbase.taichuy.com/zh/blog/codex-mcp-invalid-transport/#codex-mcp-config)核对 `url` 和 `command`，不要把令牌填进网页。
+
 | 现象 | 常见原因与排查方式 |
 | --- | --- |
 | 连接报 404 或提示实例不可用 | 核对第二步是否已将复制实例的 `status` 从 `draft` 改为 `enabled`，并检查 URL 末尾的 `instance_id` 拼写是否完全一致。 |
-| 报 401 / 403 鉴权失败 | 检查请求头是否为 `Authorization: Bearer <API_KEY>`（`Bearer ` 后有空格，无多余换行或引号）；确认该 API Key 未过期/未撤销，且所属用户与工作区包含该 MCP 实例。 |
+| 端点返回 401 | 检查 `Authorization: Bearer <API_KEY>` 中的空格、有效期和凭据归属。撤销后需要换新密钥。 |
+| 能列目录，查订单却报错 | 看 JSON-RPC 错误和业务接口权限。HTTP 200 也可能含 `Tool execution failed`。数据接口返回 403 时核对角色查看开关、表范围和当前工作空间。 |
 | 本机客户端连不上远端 1flowbase | 检查 URL 是否误填了 `localhost` 或 `127.0.0.1`；跨机访问需使用客户端可达的域名/IP 及端口，并确认反向代理已转发 `/api/mcp/*`。 |
 | 客户端里只看到 4 个工具 | 这是 1flowbase 的正常设计：通过 `mcp_list` / `mcp_get` / `mcp_call` / `mcp_result` 按需发现和调用，避免一次性撑爆上下文窗口。 |
 | 需要更换或回收 API Key | 在 **设置 → API key**（`/settings/api-key-authentication`）吊销旧 Key 并重新生成，然后在客户端重新执行一键更新命令或更新标头；如曾在弹窗点过「保存」，同步点击「清除认证」或更新保存。 |

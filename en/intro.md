@@ -1,28 +1,32 @@
 # 1flowbase Documentation
 
-1flowbase is an open-source AI application platform built with Rust and PostgreSQL. You can start with a session archive or a model gateway. Each works independently.
+Use 1flowbase to keep business records on your own machine or server, build a page for your team and let an assistant query records with permission. The session archive and model gateway also work independently. Pick a task you can check right away.
 
-## Start with one task
+## Build your first app
 
-1. **Find a decision from last week.** [Locate Claude Code and Codex transcripts](https://1flowbase.taichuy.com/docs/agent-logs-local/) before installing the collectors. Use a synthetic ticket like `EXP-042` to verify that you can find turns from both clients.
-2. **Connect multiple clients.** [Choose native or Docker deployment](https://1flowbase.taichuy.com/docs/docker-aliyun-deploy/), publish a model using the [gateway form](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/), check the ID at `/v1/models` and send a test request.
-3. **Record a team decision.** [Turn two conversations into a project record](https://1flowbase.taichuy.com/blog/from-agent-conversations-to-project-tracker/) with an owner, status and evidence. Authorize an [MCP client](https://1flowbase.taichuy.com/docs/quickstart-mcp/) to query the records it needs.
+[Install 1flowbase and sign in](https://1flowbase.taichuy.com/docs/docker-aliyun-deploy/) to an empty test environment. The first two lessons include all the sample data on the page. You can complete them without a file or a model account.
 
-## Where does the data live?
+1. [Create an order table](https://1flowbase.taichuy.com/docs/first-order-table/). Add an order number, customer, status and ETA. Reopen it and check the four fields.
+2. [Build a working entry form](https://1flowbase.taichuy.com/docs/order-entry-page/). Enter three orders. After a refresh, 1048 should show shipped and 1050 should have a blank ETA.
+3. [Look up an order over MCP](https://1flowbase.taichuy.com/docs/order-lookup-mcp/) (optional). Ask the same question with two test accounts. Verify that Support gets a result and the guest gets no order data.
 
-The native distribution includes PostgreSQL 18. Store sessions and business records on your machine or server, define tables and build pages with React blocks. You can publish a workflow as a model endpoint and export workspace templates for reuse.
+## Find an answer
 
-When using a remote provider, model requests still travel to that service. [Test the gateway masking rules](https://1flowbase.taichuy.com/docs/privacy-masking/) and review collector scope, access permissions and retention separately.
+| What do you need? | Where to start | How to check |
+| --- | --- | --- |
+| Find a Claude Code or Codex chat before moving computers | [History, resume and backups](https://1flowbase.taichuy.com/docs/agent-logs-local/) | Locate the same exchange and resume it in the original client |
+| Understand one session's token usage | [Try a sample session](https://1flowbase.taichuy.com/docs/token-bom/) | Separate input, cache and output counts |
+| Help GLM read a screenshot in Claude Code | [Make a vision test card](https://1flowbase.taichuy.com/docs/glm-vision/#vision-check) | Check both the random code and its position, then inspect the model calls |
+| Connect an existing MCP endpoint to Codex or Claude Code | [Client setup and tool discovery](https://1flowbase.taichuy.com/docs/quickstart-mcp/) | Find the expected tool and read one authorized record |
+| Resolve `invalid transport` in Codex | [Seven tests and an HTTP configuration generator](https://1flowbase.taichuy.com/blog/codex-mcp-invalid-transport/) | Run `codex mcp list` again, then check connectivity and credentials |
+| Share a gateway across clients | [Publish a model using the gateway form](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/) | Check the ID at `/v1/models` and send a test request |
 
-## Recommended Starting Paths
+## Where does the data go?
 
-| Goal | Start Here |
-| --- | --- |
-| Connect Claude Code, Codex, or OpenCode to 1flowbase over MCP | [Local Agent MCP Quickstart](https://1flowbase.taichuy.com/docs/quickstart-mcp/) |
-| Deploy with Docker (including mirror acceleration) | [Docker Deployment Guide](https://1flowbase.taichuy.com/docs/docker-aliyun-deploy/) |
-| Route one model endpoint dynamically across specialized sub-models | [Smart LLM Routing for AI Agents](https://1flowbase.taichuy.com/docs/smart-routing/) |
-| Run parallel multi-model verification behind a single virtual model | [Fusion-Style Multi-Model Workflow](https://1flowbase.taichuy.com/docs/fusion-workflow/) |
-| Add vision understanding to text-first coding models | [Make GLM-5.2 See Images in Claude Code](https://1flowbase.taichuy.com/docs/glm-vision/) |
-| Redact sensitive PII & secrets in streaming LLM calls | [Streaming Privacy Masking Architecture](https://1flowbase.taichuy.com/docs/privacy-masking/) |
-| Exchange 3-tier traces with Langfuse or OpenLIT | [Agent Logs: OTLP & Langfuse](https://1flowbase.taichuy.com/docs/agent-logs-langfuse/) · [Token BOM](https://1flowbase.taichuy.com/docs/token-bom/) |
-| Understand crate boundaries, events, and ordered-tree schemas | [Architecture Overview](https://1flowbase.taichuy.com/docs/architecture/) · [Event Lifecycle](https://1flowbase.taichuy.com/docs/event-lifecycle/) |
+The native package includes PostgreSQL 18. Sessions, records and workspace configuration can stay on machines you manage. An external provider can still receive text, images or tool results in model requests. [Test gateway masking](https://1flowbase.taichuy.com/docs/privacy-masking/) with fictional data and review collector scope, read access and retention.
+
+## Go further
+
+- [Turn two conversations into a project record](https://1flowbase.taichuy.com/blog/from-agent-conversations-to-project-tracker/) with an owner, status and evidence.
+- [Route requests by task](https://1flowbase.taichuy.com/docs/smart-routing/), [compare multiple models](https://1flowbase.taichuy.com/docs/fusion-workflow/) or [connect OTLP and Langfuse](https://1flowbase.taichuy.com/docs/agent-logs-langfuse/).
+- Explore the [architecture](https://1flowbase.taichuy.com/docs/architecture/), [event lifecycle](https://1flowbase.taichuy.com/docs/event-lifecycle/) and [plugin guide](https://1flowbase.taichuy.com/docs/plugin-extensions/).

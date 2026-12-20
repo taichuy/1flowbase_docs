@@ -1,6 +1,8 @@
-# Back Up Claude Code and Codex History to PostgreSQL
+# Claude Code & Codex History: Find, Resume and Back Up Chats
 
-Claude Code normally stores project conversations under `~/.claude/projects/`. Codex keeps local sessions under `~/.codex/sessions/` and moves archived sessions to `~/.codex/archived_sessions/`. If you only need to find a conversation, check these folders first. You can do this without installing a server.
+To resume a conversation, run `claude --resume` or `codex resume` in your project directory and choose it from the list. To continue the most recent session, use `claude --continue` or `codex resume --last`. To try the search feature first, search the [sample conversation in the web viewer](https://1flowbase.taichuy.com/docs/agent-logs-local/#session-demo) for “Friday”. You should find replies on lines 2 and 4.
+
+Claude Code normally stores project conversations under `~/.claude/projects/`. Codex keeps local sessions under `~/.codex/sessions/` and moves archived sessions to `~/.codex/archived_sessions/`. Check these folders when a session is missing from the list, or when you need the original text or a backup.
 
 ## Where are the original sessions?
 

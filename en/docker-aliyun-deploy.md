@@ -26,6 +26,8 @@ Select an archive from the [latest release](https://github.com/taichuy/1flowbase
 3. Double-click `1flowbase.exe` on Windows or run `./start.sh` as a regular user in the extracted directory on Linux or macOS. Leave the terminal open. The console opens at `http://127.0.0.1:7800`.
 4. Sign in and [archive existing Claude Code and Codex sessions](https://1flowbase.taichuy.com/docs/agent-logs-local/) or [publish your first gateway model](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/).
 
+New to 1flowbase? [Create an order table](https://1flowbase.taichuy.com/docs/first-order-table/) using the sample data on the page. No model or key is required.
+
 If startup fails, check the terminal output, directory permissions and port conflicts. The console uses `7800` and the bundled PostgreSQL service listens locally on `35432`. Update `API_ALLOWED_ORIGINS` if you change `API_SERVER_ADDR`. See the [native distribution reference](https://github.com/taichuy/1flowbase/blob/main/docker/native/README.md).
 
 ### Stop, back up and upgrade
@@ -186,6 +188,8 @@ docker compose up -d
 If your machine provides the standalone Compose v2 binary, use `docker-compose up -d`.
 
 Open `http://localhost:3100` and sign in as `root` with the password you configured before first launch. Configure HTTPS and access controls before exposing the console remotely.
+
+Once the workspace opens, [build an order table and form](https://1flowbase.taichuy.com/docs/first-order-table/) and refresh the page to check that the records persist.
 
 Check service state and API health:
 

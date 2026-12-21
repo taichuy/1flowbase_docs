@@ -19,7 +19,24 @@ The [EXP-042 decision](assets/examples/export-decision.json) contains two synthe
 - `zh/`: Simplified Chinese documentation Markdown files and `license.md`.
 - `en/`: English documentation Markdown files and `license.md`.
 - `showcase/`: Website showcase slide definitions.
-- `assets/`: Shared images and diagrams referenced by documentation and showcase files.
+- `assets/`: Shared images, diagrams and examples. Keep published showcase media in `assets/showcase/` and published videos in `assets/videos/`.
+
+## 安全与目录规范 / Safety and file placement
+
+提交前先问两个问题。读者能用它完成什么任务或查到什么信息？内容和附件能否全部公开？只有两项都能说清楚，才把成稿放入本仓库。
+
+| 内容 | 存放位置 |
+| --- | --- |
+| 可复现的教程、部署指南、故障排查和产品参考 | 中文用 `zh/`，英文用 `en/`，新页面在 `docs.config.json` 登记 |
+| 正文引用的脱敏截图、合成示例、官网展示定义 | 分别放入 `assets/docs/`、`assets/examples/`、`showcase/` |
+| 可重复使用的公开发布流程 | 优先更新 [maintainers/publishing.md](maintainers/publishing.md) |
+| SEO 实验、渠道清单、运营复盘、AI 工作记录、草稿、视频工程和压缩包 | 官网工作放在同级 `1flowbase_website/tmp/<任务名>/`，仅本地保留，不提交 |
+
+例如，两个账号如何验证订单查询权限，写进[权限教程](zh/order-lookup-mcp.md)。这篇教程发到哪些渠道、带来多少流量，留在官网工作目录。
+
+公开前逐项检查正文、截图、链接和附件。使用测试账号和合成数据，移除真实会话、个人信息、本机路径和带凭证的 URL。密码、密钥和 Cookie 不得写入文档或临时材料。忽略规则不能保护秘密。
+
+Keep public guides, references and their reviewed assets here. Keep campaign notes, drafts and production files in the website checkout’s ignored `tmp/` directory. Review text, links and images for private data before staging. See [AGENTS.md](AGENTS.md) for contributor instructions.
 
 ## Adding or Editing a Document
 

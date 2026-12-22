@@ -16,9 +16,15 @@ If you set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, start at that directory. Check t
 
 Claude Code defaults to 30 days for `cleanupPeriodDays`. Check the [current Claude Code settings](https://code.claude.com/docs/en/settings) and [Codex configuration reference](https://developers.openai.com/codex/config-reference/) for your installation. **A collector cannot recover deleted files.** Back up the source files before setting up a long-term archive.
 
-## Can I keep my current model settings?
+## Local search, a team archive or a gateway trace?
 
-Yes. The 1flowbase collectors use client hooks to sync sessions, prompts, answers, tool calls and reported usage independently of the gateway. Keep your current provider, key and base URL.
+| Task | Where to look and what to verify |
+| --- | --- |
+| Local search | Resume the chat or open an authorized copy of a JSONL file in the browser viewer. Search for the ticket ID and check the line number in the original. The viewer reads the file locally without an upload or server setup. |
+| Team handoff | Create an Agent Logs app on a self-hosted 1flowbase instance and set up the Claude Code and Codex collectors. Try the sample ticket `EXP-042` below. Look for two separate source records, each with the original question. |
+| Routes and retries | Open the trace on the gateway that handled the request. Match the request ID and time to the upstream and retry events. A client transcript alone cannot reconstruct these events. |
+
+**You can keep your model provider, key and base URL when setting up a team archive.** The collectors use client hooks to send prompts, answers, tool calls and reported usage to the Agent Logs app you choose. Confirm permission to collect those records and start with fresh test sessions.
 
 - **New installation** — [Choose a native package or Docker](https://1flowbase.taichuy.com/docs/docker-aliyun-deploy/). Native packages include PostgreSQL and open at `http://127.0.0.1:7800`.
 - **New conversations** — Install the collectors below and start a fresh test session. Triggering a hook in an older session can also sync earlier turns in that session.
@@ -156,6 +162,8 @@ The [EXP-042 sample record](https://raw.githubusercontent.com/taichuy/1flowbase_
 2. In a fresh Codex session, ask “EXP-042 — which two row counts should I test at the boundary?” Wait for it to finish.
 3. Open **Logs**. Filter by application, time and client. If the generated titles omit the ticket, open the turn and check the original prompt. Expect a turn from each client. Actual answers will vary.
 4. Record both source IDs. Have a reviewer confirm the rule before creating a wiki entry. This example alone does not run a regression test.
+
+**Verify access from a second account.** Ask an authorized teammate to match the client, timestamp and record ID to each original question. Then confirm that a test account without access to the app cannot read the content. If it can, pause collection of real sessions and review workspace, role and app permissions. Disabling ingestion leaves existing records in place.
 
 See the [sample project decision](https://1flowbase.taichuy.com/blog/from-agent-conversations-to-project-tracker/) and the [team wiki setup](https://1flowbase.taichuy.com/templates/cross-agent-memory-wiki/). If you also need a single model entry point, follow the [gateway configuration](https://1flowbase.taichuy.com/templates/ai-gateway-form-router/).
 

@@ -1,8 +1,14 @@
 # How to use a vision model when Claude Code and GLM miss a screenshot
 
-If your GLM endpoint accepts text only, let a vision model read the screenshot first. A 1flowbase workflow can pass the extracted labels and their positions to GLM for coding. Claude Code connects to the published workflow through one endpoint.
+If Claude Code cannot read a screenshot with GLM, attach a [random test card](https://1flowbase.taichuy.com/docs/glm-vision/#vision-check) to a fresh chat. Ask “What are the six characters, and which quadrant contains them?” Compare both answers with the PNG. Keep the answer out of the filename.
 
-First check whether your current endpoint can already read images. If it can, you may be able to skip the extra call. If the client sends no attachment, fix the client or model settings before changing the gateway.
+| Setup | What to check first |
+| --- | --- |
+| Zhipu GLM Coding Plan | [Zhipu’s guide](https://docs.bigmodel.cn/cn/coding-plan/mcp/vision-mcp-server) lists a built-in `image_analysis` tool for Claude Code. Check your integration and tool history. If the tool reads the card correctly, skip the extra vision call. |
+| No image sent | Reattach the PNG. Check whether the client sends images for the configured model. A gateway cannot read an image it never received. |
+| Third-party text endpoint | Check that the client can send images to your workflow. Use the 1flowbase setup below to read the image and pass the labels and positions to GLM for coding. |
+
+A built-in tool can read an image even when the underlying text endpoint cannot accept image input directly. Check the trace to identify the model that handled the image.
 
 ## Choose your starting point
 

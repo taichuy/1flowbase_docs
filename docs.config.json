@@ -221,10 +221,10 @@
                 "en": "Back up agent history"
               },
               "description": {
-                "zh": "先在客户端选择历史会话，或在浏览器里用示例练习搜索。查看 Windows、macOS 和 Linux 的会话路径，再按需备份到 PostgreSQL。",
-                "en": "Resume a chat in Claude Code or Codex, try searching a sample, find local sessions on Windows, macOS or Linux and back them up to PostgreSQL."
+                "zh": "查找、继续和备份 Claude Code 与 Codex 历史会话。用 JSONL 在本地搜索，或保留原模型供应商，将两个客户端的测试会话归档到自托管的 1flowbase。",
+                "en": "Find and resume Claude Code and Codex chats. Search local JSONL files or test a shared 1flowbase archive while keeping your current model provider."
               },
-              "updatedAt": "2026-12-20"
+              "updatedAt": "2026-12-22"
             },
             {
               "slug": "token-bom",
@@ -472,10 +472,10 @@
                 "en": "Use vision with Claude Code"
               },
               "description": {
-                "zh": "Claude Code 里的 GLM 只能读文本时，如何让视觉模型处理截图？用本地生成的四格测试图，核对图片传参、工具返回值和最终回复。",
-                "en": "Route screenshots from Claude Code to a vision model when GLM only accepts text. Generate a test image and compare tool input, output and the final reply."
+                "zh": "Claude Code 里的 GLM 读不到截图？用随机测试图检查 Coding Plan 内置看图工具、客户端附件和第三方文本接口，再按需接入视觉模型。",
+                "en": "Test GLM screenshots in Claude Code with a random image. Check the Coding Plan vision tool and attachments, then add a vision model for a text-only endpoint."
               },
-              "updatedAt": "2026-12-19"
+              "updatedAt": "2026-12-22"
             },
             {
               "slug": "gateway-evaluation",

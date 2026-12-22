@@ -16,9 +16,15 @@ Claude Code 默认把项目会话存放在 `~/.claude/projects/`，Codex 的本�
 
 Claude Code 的 `cleanupPeriodDays` 默认是 30 天，可以在[官方设置说明](https://code.claude.com/docs/en/settings)核对当前版本。**采集器无法恢复已经删除的文件。** 如需长期保留，先备份原始文件，再配置归档。Codex 的本地路径和当前配置见[官方配置参考](https://developers.openai.com/codex/config-reference/)。
 
-## 现有配置能保留吗
+## 只查本机、团队归档，还是看网关调用？
 
-可以。1flowbase 的本地采集器独立于模型网关工作，用客户端的 Hook 同步会话、用户输入、回答、工具调用和来源提供的用量。模型供应商、Key 和请求地址可以保持原样。
+| 要查什么 | 怎么核对 |
+| --- | --- |
+| 本机原文 | 用客户端继续会话，或在浏览器里打开一份有权查看的 JSONL 副本。按工单号搜索，回到原文件核对行号。网页查看器无需部署或上传 |
+| 跨客户端交接 | 在自托管的 1flowbase 上建 Agent Logs 应用，分别配置 Claude Code 和 Codex 采集器。用下文的模拟工单 `EXP-042` 试一次，应能找到两条不同来源的记录和各自的原始提问 |
+| 模型路由与重试 | 打开处理该次请求的网关轨迹，按时间和请求标识核对上游与重试次数。只采集客户端会话无法补出这些信息 |
+
+**团队归档可以保留原来的模型供应商、Key 和请求地址。** 本地采集器通过客户端 Hook 将会话、提问、回答、工具调用及来源提供的用量发给指定的日志应用。先确认团队有权收集这些内容，再用新建的测试会话验证。
 
 - **还没部署**时，先看[原生包与 Docker 安装步骤](https://1flowbase.taichuy.com/zh/docs/docker-aliyun-deploy/)。原生包自带 PostgreSQL，默认地址为 `http://127.0.0.1:7800`。
 - **只同步新会话**时，按下面的步骤安装采集器，在一个新项目里发起测试。已在使用的会话首次触发时可能补传之前的内容。
@@ -188,6 +194,8 @@ $collectorDir = Join-Path $env:LOCALAPPDATA '1flowbase\collectors\claude-code\YO
 2. 在 Codex 新建会话，问「EXP-042，导出的临界值应该测哪两个行数？」等待回答结束。
 3. 打开「日志」，按应用、时间和来源查找。若自动生成的标题没有包含工单号，打开对话核对原始输入。预期能找到两个客户端各自的一轮记录，具体回答会随模型变化。
 4. 记下两条来源记录的编号，请负责人核对后再写入知识库。仅完成这两次提问，尚未实际执行回归测试。
+
+**让另一位同事复核一次。** 请有权限的同事用自己的账号按来源、时间和两条记录编号核对原始问题。再用没有该应用查看权限的测试账号确认无法读到内容。如果权限超出预期，先停止真实会话采集，检查角色、工作空间和应用授权。停用接收后，已有记录仍然保留。
 
 接着可以看[如何整理成项目台账](https://1flowbase.taichuy.com/zh/blog/from-agent-conversations-to-project-tracker/)和[如何把决策写进 Wiki](https://1flowbase.taichuy.com/zh/templates/cross-agent-memory-wiki/)。需要统一模型入口时再配置[网关模板](https://1flowbase.taichuy.com/zh/templates/ai-gateway-form-router/)。
 

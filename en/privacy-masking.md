@@ -2,6 +2,8 @@
 
 Enable privacy masking and bind a rule to the workflow or provider instance that sends the request. Use a synthetic project ID to verify what leaves the gateway, what the client sees and what the gateway saves locally.
 
+For a legal review, try [redacting a loan agreement before AI review](https://1flowbase.taichuy.com/blog/redact-loan-agreement-before-ai-review/). Check which identifiers are masked, reproduce a missed match with one mistyped digit and keep two conflicting payment dates intact.
+
 ## Test a custom rule with a project ID
 
 1. Check that `@taichuy/privacy-masking` is installed and enabled. Open **Settings → Privacy masking** at `/settings/privacy-masking`.

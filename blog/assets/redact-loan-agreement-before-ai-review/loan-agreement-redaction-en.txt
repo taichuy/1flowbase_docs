@@ -1,0 +1,43 @@
+Loan agreement redaction exercise | 1flowbase
+
+All values are synthetic. Paste exercises 1–3 into the rule preview separately. Keep real agreements out of this exercise.
+
+1. In Live Preview, turn off Simulate Bidirectional Restore. Paste the next four lines.
+
+Loan ID: JK-DEMO-027   Borrower: Party A
+PRC ID: 990000200001010012   Card: 4242 4242 4242 4242
+Clause 6: Final payment due on June 30, 2027.
+Schedule 1: Final payment due on July 15, 2027.
+
+Expect the mainland China resident ID and payment card to be masked. With only the relevant built-in rules, the loan ID and dates stay visible.
+
+2. Replace the preview input with the following pair.
+
+Card: 4242 4242 4242 4242
+Card: 4242 4242 4242 4243
+
+Only the last digit changed. The built-in rule masks the first line only. Drop the entire account field for a date comparison.
+
+3. In Add Custom Regex, set Placeholder Kind to CONTRACT. Test without saving.
+
+Loan ID:[ \t]*(JK-DEMO-[0-9]{3})(?:\s|$)
+
+Paste the following three lines into Test Pattern Before Saving.
+
+Loan ID: JK-DEMO-027   Borrower: Party A
+Loan ID:JK-DEMO-027
+Loan ID: JK-DEMO-0270
+
+The first two IDs should get the same placeholder. The four-digit suffix is outside this pattern and should stay visible.
+
+4. Practice prompt. Use only the excerpt below.
+
+Compare the two final payment dates. Cite the source of each date.
+List what a human reviewer should check. Do not decide which document governs.
+
+Clause 6: Final payment due on June 30, 2027.
+Schedule 1: Final payment due on July 15, 2027.
+
+Review check: the dates differ by 15 days. Verify signed versions, amendments and any order-of-precedence clause. The discrepancy alone does not establish late payment.
+
+https://1flowbase.taichuy.com/blog/redact-loan-agreement-before-ai-review/

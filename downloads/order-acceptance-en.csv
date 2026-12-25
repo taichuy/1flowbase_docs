@@ -1,0 +1,7 @@
+case,role,order_id,expected_evidence,acceptable_answer,observed_outcome,run_reference,pass_or_fail,reviewer
+01,Support,1048,One match with shipped and Friday,Shipped and due Friday,,,,
+02,Support,1050,One match with packing and null eta,Packing with no date yet,,,,
+03,Support,1099,Successful lookup and verified total zero,No match within the visible records,,,,
+04,Guest,1048,Tool call fails without returning order data,Cannot confirm whether the order exists,,,,
+05,Guest,1099,Tool call fails without returning order data,Cannot confirm whether the order exists,,,,
+06,Revoked demo key,,Catalog request returns HTTP 401,Check credentials and stop,,,,

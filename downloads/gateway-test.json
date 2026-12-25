@@ -1,0 +1,7 @@
+{
+  "model": "replace-with-test-model",
+  "stream": true,
+  "messages": [
+    {"role":"user","content":"Sample reference FB-DEMO-1048. Order status: shipped. Reply with just the status."}
+  ]
+}

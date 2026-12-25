@@ -1,0 +1,3 @@
+week_id,page_path,target_query,page_title,impressions,clicks,entries,github_entries,repo_clicks,repo_visits
+install-2026-11-02,/install/,install demo server,Setup guide,200,10,50,8,4,3
+install-2026-11-16,/install/,install demo server,Install Demo Server on Linux,250,10,80,38,9,4

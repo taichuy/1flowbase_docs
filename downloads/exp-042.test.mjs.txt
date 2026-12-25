@@ -1,0 +1,15 @@
+// EXP-042 practice file. The first test fails until you fix the boundary.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+function exportMode(rows) {
+  return rows >= 50000 ? 'return_job_id' : 'download';
+}
+
+test('50,000 rows download immediately', () => {
+  assert.equal(exportMode(50000), 'download');
+});
+
+test('50,001 rows return a job ID', () => {
+  assert.equal(exportMode(50001), 'return_job_id');
+});
